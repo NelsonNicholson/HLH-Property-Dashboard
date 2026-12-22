@@ -289,6 +289,7 @@ tr:last-child td{border-bottom:none;}
       <span><span class="leg-dot" style="background:#BE4432"></span>Las Ventanas (bottom)</span>
     </div>
     <div class="chart-wrap tall"><div id="routineChart"></div></div>
+    <p class="note">Dec 2026 includes accruals for recurring charges not yet billed: Richardson monthly fee $6,749.39 (Meadowood) · homeowner insurance $2,411.59 (Strawberry Park) · Rosewood supervision and admin fees $243.60 and estimated electricity through Dec 31 (Las Ventanas).</p>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:1rem;">
       <div style="background:#FDFAF3;border:1px solid var(--gold);border-radius:8px;padding:10px 14px;">
         <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7A5C1A;font-weight:500;margin-bottom:3px;">Meadowood avg/mo</div>
@@ -581,7 +582,7 @@ const SP_WA=[307.86,312.8,327.62,327.62,307.86,317.47,1116.2,2129.5,1054.19,1283
 const SP_LAND=[0,0,0,0,0,0,16500,0,24250,0,52200.14,2275.9,0,0,11850,0,11850,0,0,0,0,0,0,4366.05,0,0,0,12900,0,0,0,0,12900,0,0,0]; // Intermountain payments as posted (shown in outliers, not routine)
 const LV_HO=[0,0,0,0,0,0,0,0,5765.63,10262.96,10262.96,10262.96,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36]; // Rosewood monthly HOA dues
 const LV_GA=[0,0,0,0,0,0,0,0,468.2,29.4,227.41,395.69,580.94,605.53,0,384.82,165.02,364.12,0,82.46,0,273.77,239.04,851.44,1042.14,542.46,1.47,0,322.23,327.62,16.53,0,97.97,133.72,190.58,0]; // by Rosewood statement month
-const LV_EL=[0,0,0,0,0,0,0,0,503.93,1420.18,809.24,544.23,537.24,483.05,533.93,516.36,962.79,1052.88,1011.2,988.81,999.74,1039.87,939,956.39,665.61,524.6,322.03,263.49,1733.88,2017.42,1511.2,1343.94,1868.99,2078.13,1070.28,678.73]; // CFE bimonthly bills prorated by service day · at USD actually paid · Nov 5–Dec 22 2026 est. at prior-winter daily rate
+const LV_EL=[0,0,0,0,0,0,0,0,503.93,1420.18,809.24,544.23,537.24,483.05,533.93,516.36,962.79,1052.88,1011.2,988.81,999.74,1039.87,939,956.39,665.61,524.6,322.03,263.49,1733.88,2017.42,1511.2,1343.94,1868.99,2078.13,1070.28,956.39]; // CFE bimonthly bills prorated by service day · at USD actually paid · Nov 5–Dec 31 2026 est. at prior-winter daily rate
 const LV_DAYS=[null,null,null,null,null,null,null,null,6,1,5,7,4,6,0,7,4,9,0,6,0,7,5,5,11,9,0,0,6,16,0,0,5,0,null,null]; // days occupied: May–Oct 2026 from trip log; Nov–Dec 2026 not yet reported
 
 // ── Vendor sub-arrays for tooltip detail ──
@@ -608,7 +609,7 @@ const SP_RPR_MNS=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 const SP_RPR_REN=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
 // Meadowood
 const MW_CAT_INSURANCE=[4617.6,4597.6,4597.6,4597.6,4963.6,4778.6,4778.6,4778.6,4778.6,7421.6,4199.84,6883.1,6766.1,6816.94,6815.27,6815.27,6964.29,6887.28,6887.28,6887.28,6887.28,6887.28,0,0,7511.72,7187,7187,50252,0,0,0,0,0,0,0,0]; // Chubb (ACE Private Risk) · monthly through Mar 2026; Apr 2026 annual renewal $50,252
-const MW_CAT_LANDSCAPE=[6278.5,6278.5,6278.5,0,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,0,6278.5,6278.5,6278.5,0,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6749.39,6749.39,6749.39,6749.39,6749.39,6749.39,0]; // Richardson monthly fee · $6,749.39 from Jun 2026
+const MW_CAT_LANDSCAPE=[6278.5,6278.5,6278.5,0,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,0,6278.5,6278.5,6278.5,0,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6749.39,6749.39,6749.39,6749.39,6749.39,6749.39,6749.39]; // Richardson monthly fee · $6,749.39 from Jun 2026
 const MW_CAT_POOL=[0,1825.36,278.2,278.2,331.52,692.8,439.77,0,1148.89,331.52,265.21,331.52,265.21,265.21,265.21,0,265.21,397.82,0,318.26,1745.53,318.26,397.82,837.86,597.82,334.76,318.26,318.26,397.82,810.79,533.13,318.26,318.26,397.82,437.33,318.26];
 const MW_CAT_REPAIRS=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,127.74,0,0,0,0,0,0,0,0,0,0,135.31,0,0,0]; // all one-time → outliers
 const MW_CAT_HOA=[0,0,0,0,0,0,0,0,0,0,0,0,3000,0,0,0,0,0,0,0,0,0,0,3000,0,0,0,0,0,0,0,0,0,0,0,3000];
@@ -618,7 +619,7 @@ const MW_CAT_NETWORK=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 const MW_CAT_ALARM=[0,0,518.94,437.5,87.5,300,0,0,50,0,0,0,0,0,518.94,0,0,0,586.75,0,50,0,123.41,0,614.09,123.41,0,0,123.41,248.98,0,123.41,50,0,0,0]; // 2026: Apex monitoring + alarm permit
 const MW_CAT_INTERNET=[90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48];
 // Strawberry Park
-const SP_CAT_INSURANCE=[1893.34,1893.34,1893.34,1893.34,1893.34,1893.34,1893.34,1893.34,1893.26,0,0,1488.9,1793.91,1793.91,1793.91,1793.91,1793.91,1793.91,1793.91,1793.91,1793.98,2110.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2413.59,2411.59,0];
+const SP_CAT_INSURANCE=[1893.34,1893.34,1893.34,1893.34,1893.34,1893.34,1893.34,1893.34,1893.26,0,0,1488.9,1793.91,1793.91,1793.91,1793.91,1793.91,1793.91,1793.91,1793.91,1793.98,2110.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2413.59,2411.59,2411.59];
 const SP_CAT_CLEANING=[300,1235,-200,600,1385,0,0,1000,1300,0,450,0,0,750,0,1075,0,0,1150,800,700,0,0,0,2195,400,1860,1340,0,0,0,0,1385,0,0,0];
 const SP_CAT_REPAIRS=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; // all one-time → outliers
 const SP_CAT_MGMT=[1000,500,0,500,500,500,500,500,1000,0,1000,0,500,1000,0,500,500,500,500,1000,1000,0,500,0,500,500,500,500,0,1000,500,500,0,500,500,500];
@@ -635,16 +636,16 @@ const LV_CAT_HOA=[0,0,0,0,0,0,0,0,5765.63,10262.96,10262.96,10262.96,8118.08,811
 const LV_CAT_INSURANCE=[0,0,0,0,0,0,0,0,11480.53,0,0,0,0,0,0,0,0,0,0,0,11489.81,0,0,0,0,0,0,0,0,0,0,0,0,9818.76,0,0];
 const LV_CAT_CLEANING=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,230,900,0,0,150,0,200,800,400,200,0,0,0,32.75,0,0,0,0,0,0];
 const LV_CAT_REPAIRS=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; // all one-time → outliers
-const LV_CAT_MGMT=[0,0,0,0,0,0,0,0,0,417.6,208.8,0,0,320.89,87.13,262.74,0,558.56,0,0,0,0,0,0,452.4,0,17.4,417.6,243.6,469.8,0,208.8,208.8,278.4,278.4,0]; // admin + maintenance supervision fees
+const LV_CAT_MGMT=[0,0,0,0,0,0,0,0,0,417.6,208.8,0,0,320.89,87.13,262.74,0,558.56,0,0,0,0,0,0,452.4,0,17.4,417.6,243.6,469.8,0,208.8,208.8,278.4,278.4,243.6]; // admin + maintenance supervision fees
 const LV_CAT_TAX=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,580,0,0,0,0,0,0,0,0,0,0,0,580,0,0,0]; // trust permit fee (property tax is in ISOLATED)
 const LV_CAT_WATER=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,58.92,0,0,0,0,0,0,0,0,0,0,0,0,61.31,0,57.65,0,0,94.67,0,0,0];
 const LV_CAT_HOAFEE=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4440.24,0,0,4440.24,0,0,0,0,2089.46,0,0,0,7796.53,0,0,0,7796.53,0,0,0]; // maintenance reserve fund + hurricane fees (Routine per GL)
 const LV_CAT_ELEC=LV_EL;
 
 // Routine monthly totals = exact sum of category arrays above (recurring only)
-const MW_ROUTINE=[12701.67,14587.46,13063.58,6665.59,12941.3,13364.5,13332.34,12738.99,14035.34,15673.59,6240.57,15041.07,18208.19,15754.3,9689.83,14711.77,15209.65,15395.73,15642.97,15588.5,16948,15491.61,8465.46,12610.97,16998.92,19952.69,21670.89,58668.53,8504.45,9678.34,9390.15,9426.85,9778.93,9186.61,8769.75,5299.94];
-const SP_ROUTINE=[7121.98,6826.42,4842.44,5222.02,4914.04,3444.32,4062.36,7632.69,6829.99,1963.21,2675.56,4090.38,7182.33,7160.16,4902.43,6034.49,3811.02,4390.15,5091.9,7035.87,5389.44,3385.1,3739.25,3815.95,9240.1,6146.64,7466.34,5811.09,3348.56,5327.62,4940.53,4400.75,4939.35,4155.38,4278.76,2937.73];
-const LV_ROUTINE=[0,0,0,0,0,0,0,0,18218.29,12130.14,11508.41,11202.88,9236.26,9527.55,8798.06,9282,13916.13,10993.64,9129.28,13629.59,21337.63,9431.72,9496.12,10725.91,12775.97,9393.42,8467.26,8868.76,18222.6,11031.6,9654.09,9679.1,18773.32,20435.37,9665.62,8805.09];
+const MW_ROUTINE=[12701.67,14587.46,13063.58,6665.59,12941.3,13364.5,13332.34,12738.99,14035.34,15673.59,6240.57,15041.07,18208.19,15754.3,9689.83,14711.77,15209.65,15395.73,15642.97,15588.5,16948,15491.61,8465.46,12610.97,16998.92,19952.69,21670.89,58668.53,8504.45,9678.34,9390.15,9426.85,9778.93,9186.61,8769.75,12049.33];
+const SP_ROUTINE=[7121.98,6826.42,4842.44,5222.02,4914.04,3444.32,4062.36,7632.69,6829.99,1963.21,2675.56,4090.38,7182.33,7160.16,4902.43,6034.49,3811.02,4390.15,5091.9,7035.87,5389.44,3385.1,3739.25,3815.95,9240.1,6146.64,7466.34,5811.09,3348.56,5327.62,4940.53,4400.75,4939.35,4155.38,4278.76,5349.32];
+const LV_ROUTINE=[0,0,0,0,0,0,0,0,18218.29,12130.14,11508.41,11202.88,9236.26,9527.55,8798.06,9282,13916.13,10993.64,9129.28,13629.59,21337.63,9431.72,9496.12,10725.91,12775.97,9393.42,8467.26,8868.76,18222.6,11031.6,9654.09,9679.1,18773.32,20435.37,9665.62,9326.35];
 
 // Outliers (one-time items · 2026 includes all one-time GL items regardless of amount)
 const OUTLIERS={
@@ -735,7 +736,7 @@ let mwView='all';
 const CAT_DETAIL = {
   MW: {
     'Insurance':                [{v:'Chubb (ACE Private Risk)',arr:'MW_CAT_INSURANCE',note:'Monthly $6,766–$7,187 through Mar 2026 · Apr 2026 annual renewal $50,252 paid in full'}],
-    'Landscaping (Richardson)': [{v:'Richardson Landscape, Inc.',arr:'MW_CAT_LANDSCAPE',note:'$6,278.50/mo · $6,749.39/mo from Jun 2026 · Dec 2026 not yet billed'}],
+    'Landscaping (Richardson)': [{v:'Richardson Landscape, Inc.',arr:'MW_CAT_LANDSCAPE',note:'$6,278.50/mo · $6,749.39/mo from Jun 2026 · Dec 2026 accrued, invoice not yet received'}],
     'Electricity (Cirro / NRG)':[{v:'Cirro Energy → NRG (Jul 2026)',arr:'MW_EL',note:'NRG acct 25-618-112-4 · fixed $0.0674/kWh energy rate'}],
     'Pool service':             [{v:'First Class Pools & Spas',arr:'MW_CAT_POOL',note:'Monthly service + occasional repairs'}],
     'Gas (Atmos)':              [{v:'Atmos Energy (acct #4012292205)',arr:'MW_GA',note:'See utility ledger for monthly detail'}],
@@ -765,7 +766,7 @@ const CAT_DETAIL = {
     'Outliers / capex':         [{v:'See outlier transaction detail below',arr:null,note:'One-time items · scroll down'}],
   },
   SP: {
-    'Insurance':          [{v:'Chubb',arr:'SP_CAT_INSURANCE',note:'$1,794–$2,108/mo · ~$2,412/mo from Oct 2026 · Chubb homeowner policy'}],
+    'Insurance':          [{v:'Chubb',arr:'SP_CAT_INSURANCE',note:'$1,794–$2,108/mo · ~$2,412/mo from Oct 2026 · Dec 2026 accrued · Chubb homeowner policy'}],
     'Cleaning':                 [
       {v:'Renova Property Solutions',arr:'SP_CLN_REN'},
       {v:'Mountain High',arr:'SP_CLN_MTH'},
@@ -795,11 +796,11 @@ const CAT_DETAIL = {
     'HOA dues (Rosewood)':      [{v:'Las Ventanas al Paraíso (Rosewood)',arr:'LV_CAT_HOA',note:'$8,118–$8,126/mo · includes all resort amenities'}],
     'HOA reserve & hurricane fees':[{v:'Las Ventanas al Paraíso (Rosewood)',arr:'LV_CAT_HOAFEE',note:'Maintenance reserve $4,440 x2 in 2025, $7,797 x2 in 2026 · hurricane recovery $2,089 (Jan 2026)'}],
     'Insurance (HUB Intl.)':    [{v:'HUB International',arr:'LV_CAT_INSURANCE',note:'Annual policy · Sep 2025 $11,490 · Oct 2026 renewal $9,819 (9/18/26–9/18/27)'}],
-    'Electricity (CFE est.)':   [{v:'CFE (Comisión Federal de Electricidad)',arr:'LV_EL',note:'Bimonthly DAC bills prorated by service day · Nov 5–Dec 22 2026 estimated at last winter’s daily rate (bill pending)'}],
+    'Electricity (CFE est.)':   [{v:'CFE (Comisión Federal de Electricidad)',arr:'LV_EL',note:'Bimonthly DAC bills prorated by service day · Nov 5–Dec 31 2026 estimated at last winter’s daily rate (bill pending)'}],
     'Gas (Rosewood)':           [{v:'Rosewood Hotels (usage-based)',arr:'LV_GA',note:'Billed per occupancy period · zero = unoccupied'}],
     'Cleaning':                 [{v:'Various cleaning vendors',arr:'LV_CAT_CLEANING',note:'House cleaning between stays'}],
     'Repairs & maintenance':    [{v:'Las Ventanas al Paraíso',arr:'LV_CAT_REPAIRS',note:'Pool, audio system & misc repairs'}],
-    'Management fees':          [{v:'Las Ventanas al Paraíso (Rosewood)',arr:'LV_CAT_MGMT',note:'Admin service fee + $208.80/mo maintenance supervision'}],
+    'Management fees':          [{v:'Las Ventanas al Paraíso (Rosewood)',arr:'LV_CAT_MGMT',note:'Admin service fee + $208.80/mo maintenance supervision · Dec 2026 accrued'}],
     'Trust permit fee':         [{v:'Paraiso Partners trust permit',arr:'LV_CAT_TAX',note:'$580/yr · billed in September'}],
     'Water (Rosewood)':         [{v:'Rosewood (usage-based)',arr:'LV_CAT_WATER',note:'Billed quarterly on owner statement'}],
     'Outliers / capex':         [{v:'See outlier transaction detail below',arr:null,note:'One-time items · scroll down'}],
