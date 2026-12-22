@@ -181,6 +181,7 @@ tr:last-child td{border-bottom:none;}
 
 @media(max-width:860px){.kpi-row{grid-template-columns:repeat(2,1fr);}.prop-grid{grid-template-columns:1fr 1fr;}.two-col{grid-template-columns:1fr;}}
 @media(max-width:640px){.site-header,.filter-bar,.main,.site-footer{padding-left:1.25rem;padding-right:1.25rem;}.hero-title{font-size:28px;}.kpi-row,.prop-grid{grid-template-columns:1fr;}.chart-wrap{height:240px;}.header-meta{display:none;}}
+@media(min-width:641px) and (max-width:1250px){.filter-bar{flex-wrap:wrap;}}@media(max-width:860px){.header-nav{min-width:0;overflow-x:auto;scrollbar-width:none;}}
 </style>
 </head>
 <body>
@@ -205,38 +206,21 @@ tr:last-child td{border-bottom:none;}
   <span class="filter-label">Period</span>
   <button class="pill active" onclick="setPeriod('ytd26',this)">2026 YTD</button>
   <button class="pill" onclick="setPeriod('fy2025',this)">FY 2025</button>
+  <button class="pill" onclick="setPeriod('fy2024',this)">FY 2024</button>
   <div class="filter-divider"></div>
   <span class="filter-custom-label">Month:</span>
   <select class="filter-sel" id="monthPicker" onchange="setMonth(this)">
     <option value="">— select —</option>
-    <option value="0">Jan 2025</option><option value="1">Feb 2025</option><option value="2">Mar 2025</option>
-    <option value="3">Apr 2025</option><option value="4">May 2025</option><option value="5">Jun 2025</option>
-    <option value="6">Jul 2025</option><option value="7">Aug 2025</option><option value="8">Sep 2025</option>
-    <option value="9">Oct 2025</option><option value="10">Nov 2025</option><option value="11">Dec 2025</option>
-    <option value="12">Jan 2026</option><option value="13">Feb 2026</option><option value="14">Mar 2026</option>
-    <option value="15">Apr 2026</option>
-    <option value="16">May 2026</option><option value="17">Jun 2026</option><option value="18">Jul 2026</option><option value="19">Aug 2026</option><option value="20">Sep 2026</option><option value="21">Oct 2026</option><option value="22">Nov 2026</option><option value="23">Dec 2026 (partial)</option>
+    <option value="0">Jan 2024</option><option value="1">Feb 2024</option><option value="2">Mar 2024</option><option value="3">Apr 2024</option><option value="4">May 2024</option><option value="5">Jun 2024</option><option value="6">Jul 2024</option><option value="7">Aug 2024</option><option value="8">Sep 2024</option><option value="9">Oct 2024</option><option value="10">Nov 2024</option><option value="11">Dec 2024</option><option value="12">Jan 2025</option><option value="13">Feb 2025</option><option value="14">Mar 2025</option><option value="15">Apr 2025</option><option value="16">May 2025</option><option value="17">Jun 2025</option><option value="18">Jul 2025</option><option value="19">Aug 2025</option><option value="20">Sep 2025</option><option value="21">Oct 2025</option><option value="22">Nov 2025</option><option value="23">Dec 2025</option><option value="24">Jan 2026</option><option value="25">Feb 2026</option><option value="26">Mar 2026</option><option value="27">Apr 2026</option><option value="28">May 2026</option><option value="29">Jun 2026</option><option value="30">Jul 2026</option><option value="31">Aug 2026</option><option value="32">Sep 2026</option><option value="33">Oct 2026</option><option value="34">Nov 2026</option><option value="35">Dec 2026 (partial)</option>
   </select>
   <div class="filter-divider"></div>
   <span class="filter-custom-label">Range:</span>
   <select class="filter-sel" id="rangeStart" onchange="setRange()">
-    <option value="0">Jan 2025</option><option value="1">Feb 2025</option><option value="2">Mar 2025</option>
-    <option value="3">Apr 2025</option><option value="4">May 2025</option><option value="5">Jun 2025</option>
-    <option value="6">Jul 2025</option><option value="7">Aug 2025</option><option value="8">Sep 2025</option>
-    <option value="9">Oct 2025</option><option value="10">Nov 2025</option><option value="11">Dec 2025</option>
-    <option value="12" selected>Jan 2026</option><option value="13">Feb 2026</option><option value="14">Mar 2026</option>
-    <option value="15">Apr 2026</option>
-  <option value="16">May 2026</option><option value="17">Jun 2026</option><option value="18">Jul 2026</option><option value="19">Aug 2026</option><option value="20">Sep 2026</option><option value="21">Oct 2026</option><option value="22">Nov 2026</option><option value="23">Dec 2026 (partial)</option>
+    <option value="0">Jan 2024</option><option value="1">Feb 2024</option><option value="2">Mar 2024</option><option value="3">Apr 2024</option><option value="4">May 2024</option><option value="5">Jun 2024</option><option value="6">Jul 2024</option><option value="7">Aug 2024</option><option value="8">Sep 2024</option><option value="9">Oct 2024</option><option value="10">Nov 2024</option><option value="11">Dec 2024</option><option value="12">Jan 2025</option><option value="13">Feb 2025</option><option value="14">Mar 2025</option><option value="15">Apr 2025</option><option value="16">May 2025</option><option value="17">Jun 2025</option><option value="18">Jul 2025</option><option value="19">Aug 2025</option><option value="20">Sep 2025</option><option value="21">Oct 2025</option><option value="22">Nov 2025</option><option value="23">Dec 2025</option><option value="24" selected>Jan 2026</option><option value="25">Feb 2026</option><option value="26">Mar 2026</option><option value="27">Apr 2026</option><option value="28">May 2026</option><option value="29">Jun 2026</option><option value="30">Jul 2026</option><option value="31">Aug 2026</option><option value="32">Sep 2026</option><option value="33">Oct 2026</option><option value="34">Nov 2026</option><option value="35">Dec 2026 (partial)</option>
   </select>
   <span class="filter-custom-label">to</span>
   <select class="filter-sel" id="rangeEnd" onchange="setRange()">
-    <option value="0">Jan 2025</option><option value="1">Feb 2025</option><option value="2">Mar 2025</option>
-    <option value="3">Apr 2025</option><option value="4">May 2025</option><option value="5">Jun 2025</option>
-    <option value="6">Jul 2025</option><option value="7">Aug 2025</option><option value="8">Sep 2025</option>
-    <option value="9">Oct 2025</option><option value="10">Nov 2025</option><option value="11">Dec 2025</option>
-    <option value="12">Jan 2026</option><option value="13">Feb 2026</option><option value="14">Mar 2026</option>
-    <option value="15">Apr 2026</option>
-  <option value="16">May 2026</option><option value="17">Jun 2026</option><option value="18">Jul 2026</option><option value="19">Aug 2026</option><option value="20">Sep 2026</option><option value="21">Oct 2026</option><option value="22">Nov 2026</option><option value="23" selected>Dec 2026 (partial)</option>
+    <option value="0">Jan 2024</option><option value="1">Feb 2024</option><option value="2">Mar 2024</option><option value="3">Apr 2024</option><option value="4">May 2024</option><option value="5">Jun 2024</option><option value="6">Jul 2024</option><option value="7">Aug 2024</option><option value="8">Sep 2024</option><option value="9">Oct 2024</option><option value="10">Nov 2024</option><option value="11">Dec 2024</option><option value="12">Jan 2025</option><option value="13">Feb 2025</option><option value="14">Mar 2025</option><option value="15">Apr 2025</option><option value="16">May 2025</option><option value="17">Jun 2025</option><option value="18">Jul 2025</option><option value="19">Aug 2025</option><option value="20">Sep 2025</option><option value="21">Oct 2025</option><option value="22">Nov 2025</option><option value="23">Dec 2025</option><option value="24">Jan 2026</option><option value="25">Feb 2026</option><option value="26">Mar 2026</option><option value="27">Apr 2026</option><option value="28">May 2026</option><option value="29">Jun 2026</option><option value="30">Jul 2026</option><option value="31">Aug 2026</option><option value="32">Sep 2026</option><option value="33">Oct 2026</option><option value="34">Nov 2026</option><option value="35" selected>Dec 2026 (partial)</option>
   </select>
   <span class="filter-badge" id="filterBadge">2026 YTD · Jan – Dec 22</span>
 </div>
@@ -297,7 +281,7 @@ tr:last-child td{border-bottom:none;}
     <div class="section-head">
       <div class="section-eyebrow">Routine &amp; recurring monthly spend</div>
       <div class="section-title">Cost by property — trailing 13 months</div>
-      <div class="section-sub">Dec 2025 – Dec 2026 (Dec partial) · Stacked by property · All recurring expenses. Large one-time outliers excluded.</div>
+      <div class="section-sub">Dec 2025 – Dec 2026 (Dec partial) · Stacked by property · All recurring expenses. One-time outliers, property taxes and club dues excluded.</div>
     </div>
     <div class="legend">
       <span><span class="leg-dot" style="background:#B08A2E"></span>Meadowood (top)</span>
@@ -325,7 +309,7 @@ tr:last-child td{border-bottom:none;}
     <div class="section-head">
       <div class="section-eyebrow">Non-recurring outlier expenses</div>
       <div class="section-title">One-time &amp; project spend — trailing 13 months</div>
-      <div class="section-sub">Dec 2025 – Dec 2026 (Dec partial) · Stacked by property · one-time items</div>
+      <div class="section-sub">Dec 2025 – Dec 2026 (Dec partial) · Stacked by property · one-time items · property taxes and club dues shown on each property page</div>
     </div>
     <div class="legend">
       <span><span class="leg-dot" style="background:#B08A2E"></span>Meadowood (top)</span>
@@ -339,7 +323,7 @@ tr:last-child td{border-bottom:none;}
     <div class="section-head">
       <div class="section-eyebrow">Capital &amp; repairs log</div>
       <div class="section-title">Outlier transaction detail — newest to oldest</div>
-      <div class="section-sub">One-time expenses · all one-time items regardless of amount · selected period</div>
+      <div class="section-sub">One-time and project items · selected period · property taxes and club dues shown on each property page</div>
     </div>
     <div id="outlierList"></div>
   </div>
@@ -393,7 +377,7 @@ tr:last-child td{border-bottom:none;}
     <div class="section">
       <div class="section-head"><div class="section-eyebrow">Electricity</div><div class="section-title">kWh consumption</div></div>
       <div class="chart-wrap"><div id="mwKwhChart"></div></div>
-      <p class="note">Provider switched from Cirro to NRG in summer 2026 — energy rate $0.0498 → $0.0674/kWh (+35%), all-in ~$0.143/kWh vs ~$0.113. Sep 2026 bill: 13,360 kWh · $1,911.51 (2026 peak); Nov fell to 5,831 kWh ($894) and Dec was 7,086 kWh ($1,083). Peak Aug 2025: 12,040 kWh ($1,367). Jun 2026 kWh (~11,190) is estimated — Cirro never issued a final statement, so usage is derived from the $1,258.31 charge at the Jan–May Cirro rate.</p>
+      <p class="note">Provider switched from Cirro to NRG in summer 2026 — energy rate $0.0498 → $0.0674/kWh (+35%), all-in ~$0.143/kWh vs ~$0.113. Sep 2026 bill: 13,360 kWh · $1,911.51 (2026 peak); Nov fell to 5,831 kWh ($894) and Dec was 7,086 kWh ($1,083). Peak Aug 2025: 12,040 kWh ($1,367). 2024 usage is not shown because those statements are not in the folder. Jun 2026 kWh (~11,190) is estimated — Cirro never issued a final statement, so usage is derived from the $1,258.31 charge at the Jan–May Cirro rate.</p>
     </div>
     <div class="section">
       <div class="section-head"><div class="section-eyebrow">Cost breakout</div><div class="section-title">By category · selected period</div></div>
@@ -403,6 +387,10 @@ tr:last-child td{border-bottom:none;}
   <div class="section">
     <div class="section-head"><div class="section-eyebrow">Expense ledger</div><div class="section-title">Monthly detail · selected period</div></div>
     <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="table-layout:fixed;width:100%"><colgroup><col style="width:16.67%"><col style="width:16.67%"><col style="width:16.67%"><col style="width:16.67%"><col style="width:16.67%"><col style="width:16.67%"></colgroup><thead><tr><th>Month</th><th class="num">Electricity</th><th class="num">Gas</th><th class="num">Water</th><th class="num">Landscaping</th><th class="num">Total</th></tr></thead><tbody id="mwLedger"></tbody></table></div>
+  </div>
+  <div class="section">
+    <div class="section-head"><div class="section-eyebrow">Property tax</div><div class="section-title">Dallas County property taxes</div><div class="section-sub">Shown on its own · not in routine, outliers or charts · 2026 bill of $213,689.86 is not yet posted to the GL</div></div>
+    <div id="mw-tax"></div>
   </div>
   <div class="section">
     <div class="section-head"><div class="section-eyebrow">Capital &amp; repairs</div><div class="section-title">Outlier expenses · Meadowood</div><div class="section-sub">One-time spend · selected period</div></div>
@@ -437,9 +425,9 @@ tr:last-child td{border-bottom:none;}
   </div>
   <div class="two-col">
     <div class="section">
-      <div class="section-head"><div class="section-eyebrow">Gas — Xcel Energy</div><div class="section-title">2025 vs 2026 heating season</div></div>
+      <div class="section-head"><div class="section-eyebrow">Gas — Xcel Energy</div><div class="section-title">2024 – 2026 heating seasons</div></div>
       <div class="chart-wrap"><div id="spGasChart"></div></div>
-      <p class="note">2026 winter warmer — heating demand down ~18%. Feb 2025 peak: $1,671 vs Feb 2026: $1,396. Summer 2026 ran $77–$134/mo, in line with 2025. Nov–Dec 2026: $181 and $767 vs $152 and $601 a year earlier.</p>
+      <p class="note">2026 winter warmer — heating demand down ~18%. February bills: $1,995 (2024) · $1,671 (2025) · $1,396 (2026). Gray 2024 · green 2025 · dashed gold 2026. Summer 2026 ran $77–$134/mo, in line with 2025. Nov–Dec 2026: $181 and $767 vs $152 and $601 a year earlier.</p>
     </div>
     <div class="section">
       <div class="section-head"><div class="section-eyebrow">Cost breakout</div><div class="section-title">By category · selected period</div></div>
@@ -449,7 +437,7 @@ tr:last-child td{border-bottom:none;}
   <div class="section">
     <div class="section-head"><div class="section-eyebrow">Expense ledger</div><div class="section-title">Monthly detail · selected period</div></div>
     <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="table-layout:fixed;width:100%"><colgroup><col style="width:14.29%"><col style="width:14.29%"><col style="width:14.29%"><col style="width:14.29%"><col style="width:14.29%"><col style="width:14.29%"><col style="width:14.29%"></colgroup><thead><tr><th>Month</th><th class="num">Electricity</th><th class="num">Gas</th><th class="num">Water</th><th class="num">Mgmt</th><th class="num">Landscaping</th><th class="num">Total</th></tr></thead><tbody id="spLedger"></tbody></table></div>
-    <p class="note">Landscaping reflects actual contract payment dates: $11,850 May 15 · $11,850 Sep 1 · $4,366 extras Dec 2025 · $12,900 Apr 6, 2026 (installment #1) · $12,900 Sep 1, 2026 (installment #2). Mgmt column shows Renova fees as billed (Apr–May fees billed together in June; no August fee has been posted).</p>
+    <p class="note">Landscaping reflects Intermountain bills as posted: $95,226 in Jul–Dec 2024 (includes the landscape upgrade) · $11,850 Mar 15 and $11,850 May 15, 2025 · $4,366 extras Dec 2025 · $12,900 Apr 6, 2026 (installment #1) · $12,900 Sep 1, 2026 (installment #2). Mgmt column shows Renova fees as billed (Apr–May fees billed together in June; no August fee has been posted).</p>
   </div>
   <div class="section">
     <div class="section-head"><div class="section-eyebrow">Intermountain Landscaping &amp; Maintenance</div><div class="section-title">Contract &amp; extras detail</div></div>
@@ -487,6 +475,14 @@ tr:last-child td{border-bottom:none;}
         </div>
       </div>
     </div>
+  </div>
+  <div class="section">
+    <div class="section-head"><div class="section-eyebrow">Property tax</div><div class="section-title">Eagle County property taxes</div><div class="section-sub">Shown on its own · not in routine, outliers or charts · 2026 bill not yet available</div></div>
+    <div id="sp-tax"></div>
+  </div>
+  <div class="section">
+    <div class="section-head"><div class="section-eyebrow">Club dues</div><div class="section-title">Country Club of the Rockies</div><div class="section-sub">Annual dues + club statements · shown on its own · not in routine, outliers or charts</div></div>
+    <div id="sp-club"></div>
   </div>
   <div class="section">
     <div class="section-head"><div class="section-eyebrow">Capital &amp; repairs</div><div class="section-title">Outlier expenses · Strawberry Park</div><div class="section-sub">One-time spend · selected period</div></div>
@@ -543,6 +539,14 @@ tr:last-child td{border-bottom:none;}
     </div>
   </div>
   <div class="section">
+    <div class="section-head"><div class="section-eyebrow">Property tax</div><div class="section-title">Los Cabos property taxes</div><div class="section-sub">Shown on its own · not in routine, outliers or charts · 2024 is the pro-rata share at closing</div></div>
+    <div id="lv-tax"></div>
+  </div>
+  <div class="section">
+    <div class="section-head"><div class="section-eyebrow">Club dues</div><div class="section-title">El Dorado Golf &amp; Beach Club</div><div class="section-sub">Annual dues + club statements, net of reimbursements · 2025 includes $57,945 pro-rata 2025 dues and $83,000 annual dues paid Dec 2025 · 2026 includes $89,000 of 2027 dues paid Dec 2026</div></div>
+    <div id="lv-club"></div>
+  </div>
+  <div class="section">
     <div class="section-head"><div class="section-eyebrow">Capital &amp; repairs</div><div class="section-title">Outlier expenses · Las Ventanas</div><div class="section-sub">One-time spend · selected period</div></div>
     <div id="lvOutlierList"></div>
   </div>
@@ -552,120 +556,165 @@ tr:last-child td{border-bottom:none;}
 
 <footer class="site-footer">
   <div class="footer-brand">Holt Lunsford Holdings — Property Dashboard</div>
-  <div>All amounts USD · CFE ~18 MXN/USD · Data through Dec 22, 2026 (Dec partial) · Confidential</div>
+  <div>All amounts USD · Data through Dec 22, 2026 (Dec partial) · Confidential</div>
 </footer>
 
 <script>
 // ═══════════════════════════════════════════════════
-// DATA — 24 months, idx 0 = Jan 2025 … idx 23 = Dec 2026 (Dec 2026 partial, through Dec 22)
-// 2025: prior build (QuickBooks Excel + OneDrive statements)
+// DATA — 36 months, idx 0 = Jan 2024 … idx 35 = Dec 2026 (Dec 2026 partial, through Dec 22)
+// 2024–2025: QuickBooks "Property Expenses_2024-YTD 2026" GL, classified by the 2026 Routine/Outlier rules + OneDrive statements
 // 2026: QuickBooks "Holt Property Expenses - YTD 2026" GL (through Dec 22; Routine/Outlier per GL column) + OneDrive statements
-//   Excluded GL accounts: Country Club of the Rockies, El Dorado Golf Club, federal income tax, personal stay incidentals
+//   Excluded GL accounts: federal income tax, 2026 personal stay incidentals
 // ═══════════════════════════════════════════════════
-const LABELS=['Jan 25','Feb 25','Mar 25','Apr 25','May 25','Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26','May 26','Jun 26','Jul 26','Aug 26','Sep 26','Oct 26','Nov 26','Dec 26'];
+const LABELS=['Jan 24','Feb 24','Mar 24','Apr 24','May 24','Jun 24','Jul 24','Aug 24','Sep 24','Oct 24','Nov 24','Dec 24','Jan 25','Feb 25','Mar 25','Apr 25','May 25','Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26','May 26','Jun 26','Jul 26','Aug 26','Sep 26','Oct 26','Nov 26','Dec 26'];
 const M12=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const LAST_IDX=23; // Dec 2026 (partial)
+const LAST_IDX=35; // Dec 2026 (partial)
 
 // Utilities (OneDrive statements; month = bill/statement date)
-const MW_EL=[927,915,850,747,875,1017,1171,1367,1219,1125,815,836,839.52,827.49,765.48,857.53,852.28,1258.31,1495.29,1579.98,1911.51,1461.81,894.36,1082.64]; // Cirro through Jun 2026 · NRG from Jul 2026
-const MW_GA=[681,934,695,320,268,230,199,204,222,215,302,439,815.65,1007.66,590.18,390.5,273.01,256.69,258.16,301.63,260.28,223.41,334.49,544.86];
-const MW_WA=[199.75,202.92,202.92,209.56,217.71,243.08,179.07,191.8,203.72,198.5,207.04,827.29,0,3867.25,6177.29,217.56,225.25,0,0,0,0,0,0,0]; // by bill issue date (none in Jan 26, two in Mar 26) · Jun–Dec 2026: no Dallas Water bill received since the leak credit was granted
-const MW_KW=[8040,7880,7400,6640,7680,8960,10280,12040,10240,9360,6840,6960,7120,6920,6400,6920,6920,11190,10400,10960,13360,9320,5831,7086]; // Jun 26 est. (no Cirro final bill — derived from $1,258.31 at Jan–May Cirro cost/kWh); Dec 26 bill per NRG report
-const SP_EL=[631,644,719,768,203,205,259,247,201,169,196,326,756,939,1012,545,233,195,266,429,289,266,369,851];
-const SP_GA=[1475,1671,1614,1096,384,108,54,117,86,101,152,601,856.26,1395.65,1181.95,490.17,197.38,133.83,82.16,81.38,77.35,97.45,180.58,767.28];
-const SP_WA=[351,879.32,353.26,374.24,352.19,376.05,757.19,1870.38,1085.49,577.48,352.75,351.18,372.77,373.63,373.91,397.44,377.53,378.14,749.72,848.24,645.87,444.38,377.63,379.49];
-const SP_LAND=[0,0,0,0,11850,0,0,0,11850,0,0,4366,0,0,0,12900,0,0,0,0,12900,0,0,0]; // Intermountain contract payments (shown in outliers, not routine)
-const LV_HO=[8118,8118,8118,8118,8118,8118,8118,8118,8118,8118,8118,8118,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36]; // Rosewood monthly HOA dues
-const LV_GA=[581,606,0,385,165,364,0,82,0,274,239,851,1042.14,542.46,1.47,0,322.23,327.62,16.53,0,97.97,133.72,190.58,0]; // by Rosewood statement month
-const LV_EL=[594.98,527.7,572.8,549.8,1000.88,1090.74,1080.43,1066.81,1019.32,1051.22,940.83,956.39,665.61,524.6,322.03,263.49,1733.88,2017.42,1511.2,1343.94,1868.99,2078.13,1070.28,678.73]; // CFE bimonthly bills prorated by service day · 2025 at 18 MXN/USD, 2026 at USD paid · Nov 5–Dec 22 2026 est. at prior-winter daily rate
-const LV_DAYS=[4,6,0,7,4,9,0,6,0,7,5,5,11,9,0,0,6,16,0,0,5,7,8,null]; // days occupied: gas records through Apr 2026 and Oct–Nov 2026; May–Sep 2026 from trip log; Dec 2026 not yet reported
+const MW_EL=[872.29,716.79,650.11,786.96,789.89,915.23,1274.45,1151.96,1340.35,1204.74,911.17,852.59,927.22,915.11,850.48,747.24,874.78,1017.04,1171.09,1367.49,1219.24,1125.02,815.15,887.09,839.52,827.49,765.48,857.53,852.28,1258.31,1495.29,1579.98,1911.51,1461.81,894.36,1082.64]; // Cirro through Jun 2026 · NRG from Jul 2026
+const MW_GA=[623.19,884.51,471.99,282.19,204.02,120.94,290.43,205.55,168.41,151.27,575.72,392.42,680.93,934,695.39,319.58,267.54,230.39,198.66,203.55,222.11,214.69,301.92,438.61,815.65,1007.66,590.18,390.5,273.01,256.69,258.16,301.63,260.28,223.41,334.49,544.86];
+const MW_WA=[219.61,194.22,177.76,192.66,195.79,187.95,180.11,233.9,180.11,195.48,198.15,212.46,199.75,202.92,202.92,209.56,217.71,243.08,179.07,191.8,203.72,198.5,207.04,827.29,0,3867.25,6177.29,217.56,225.25,0,0,0,0,0,0,0]; // by bill issue date (none in Jan 26, two in Mar 26) · Jun–Dec 2026: no Dallas Water bill received since the leak credit was granted
+const MW_KW=[null,null,null,null,null,null,null,null,null,null,null,null,8040,7880,7400,6640,7680,8960,10280,12040,10240,9360,6840,6960,7120,6920,6400,6920,6920,11190,10400,10960,13360,9320,5831,7086]; // Jun 26 est. (no Cirro final bill — derived from $1,258.31 at Jan–May Cirro cost/kWh); Dec 26 bill per NRG report
+const SP_EL=[449,642,813,596,158,220,246,255,221,175,294,559,631,644,719,768,203,205,259,247,201,169,196,326,756,939,1012,545,233,195,266,429,289,266,369,851];
+const SP_GA=[1252.28,1995.35,1760.55,1051.13,419.03,96.7,0,82.89,69.58,85.21,133.82,1313.03,1475.29,1670.56,1613.89,1095.75,384.31,107.58,54.16,117,86.39,100.87,152.38,600.65,856.26,1395.65,1181.95,490.17,197.38,133.83,82.16,81.38,77.35,97.45,180.58,767.28]; // Jun 2024 is net of the Jul 2024 Xcel billing-error credit ($722.54)
+const SP_WA=[307.86,312.8,327.62,327.62,307.86,317.47,1116.2,2129.5,1054.19,1283.82,378.36,310.07,351,879.32,353.26,374.24,352.19,376.05,757.19,1870.38,1085.49,577.48,352.75,351.18,372.77,373.63,373.91,397.44,377.53,378.14,749.72,848.24,645.87,444.38,377.63,379.49];
+const SP_LAND=[0,0,0,0,0,0,16500,0,24250,0,52200.14,2275.9,0,0,11850,0,11850,0,0,0,0,0,0,4366.05,0,0,0,12900,0,0,0,0,12900,0,0,0]; // Intermountain payments as posted (shown in outliers, not routine)
+const LV_HO=[0,0,0,0,0,0,0,0,5765.63,10262.96,10262.96,10262.96,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36]; // Rosewood monthly HOA dues
+const LV_GA=[0,0,0,0,0,0,0,0,468.2,29.4,227.41,395.69,580.94,605.53,0,384.82,165.02,364.12,0,82.46,0,273.77,239.04,851.44,1042.14,542.46,1.47,0,322.23,327.62,16.53,0,97.97,133.72,190.58,0]; // by Rosewood statement month
+const LV_EL=[0,0,0,0,0,0,0,0,503.93,1420.18,809.24,544.23,537.24,483.05,533.93,516.36,962.79,1052.88,1011.2,988.81,999.74,1039.87,939,956.39,665.61,524.6,322.03,263.49,1733.88,2017.42,1511.2,1343.94,1868.99,2078.13,1070.28,678.73]; // CFE bimonthly bills prorated by service day · at USD actually paid · Nov 5–Dec 22 2026 est. at prior-winter daily rate
+const LV_DAYS=[null,null,null,null,null,null,null,null,6,1,5,7,4,6,0,7,4,9,0,6,0,7,5,5,11,9,0,0,6,16,0,0,5,0,null,null]; // days occupied: May–Oct 2026 from trip log; Nov–Dec 2026 not yet reported
 
 // ── Vendor sub-arrays for tooltip detail ──
-const MW_RPR_APS=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-const MW_RPR_24H=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-const MW_RPR_E2=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-const MW_RPR_EMP=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-const MW_RPR_REI=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-const MW_RPR_IES=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-const MW_RPR_MP=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-const MW_RPR_PLP=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,135.31,0,0,0]; // Premier Leak Protection — routine service call
-const MW_ALM_APX=[0,0,0,0,0,0,0,0,0,0,123,0,539.09,123.41,0,0,123.41,248.98,0,123.41,0,0,0,0]; // Apex Protection — monitoring
-const MW_ALM_DOM=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-const MW_ALM_IES=[0,0,0,0,0,0,0,0,0,0,0,0,75,0,0,0,0,0,0,0,0,0,0,0];
-const MW_ALM_DPD=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,50,0,0,0]; // Dallas Police alarm permit
-const SP_CLN_REN=[0,750,0,1250,0,2350,1150,800,700,0,0,0,400,400,450,1340,0,0,0,0,0,0,0,0]; // Renova
-const SP_CLN_MTH=[0,0,0,1075,0,0,0,0,0,0,0,0,1795,0,1410,0,0,0,0,0,1385,0,0,0]; // Mountain High windows
-const SP_CLN_OSW=[0,0,0,2300,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; // Oswaldo Romo
-const SP_RPR_MOJ=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-const SP_RPR_SKY=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-const SP_RPR_MNS=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-const SP_RPR_REN=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+const MW_RPR_APS=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+const MW_RPR_24H=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+const MW_RPR_E2=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+const MW_RPR_EMP=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+const MW_RPR_REI=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+const MW_RPR_IES=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+const MW_RPR_MP=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,127.74,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+const MW_RPR_PLP=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,135.31,0,0,0]; // Premier Leak Protection — routine service call
+const MW_ALM_APX=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,123.41,0,539.09,123.41,0,0,123.41,248.98,0,123.41,0,0,0,0]; // Apex Protection — monitoring
+const MW_ALM_DOM=[0,0,518.94,437.5,0,0,0,0,0,0,0,0,0,0,518.94,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+const MW_ALM_IES=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,75,0,0,0,0,0,0,0,0,0,0,0];
+const MW_ALM_CRN=[0,0,0,0,87.5,300,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; // Crown Audio Video service calls
+const MW_ALM_MYQ=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,586.75,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; // MyQ annual subscription
+const MW_ALM_DPD=[0,0,0,0,0,0,0,0,50,0,0,0,0,0,0,0,0,0,0,0,50,0,0,0,0,0,0,0,0,0,0,0,50,0,0,0]; // Dallas Police alarm permit
+const SP_CLN_REN=[300,850,-200,600,0,0,0,1000,1300,0,450,0,0,750,0,0,0,0,1150,800,700,0,0,0,400,400,450,1340,0,0,0,0,0,0,0,0]; // Renova
+const SP_CLN_MTH=[0,385,0,0,1385,0,0,0,0,0,0,0,0,0,0,1075,0,0,0,0,0,0,0,0,1795,0,1410,0,0,0,0,0,1385,0,0,0]; // Mountain High windows
+const SP_CLN_OSW=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; // Oswaldo Romo
+const SP_RPR_MOJ=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+const SP_RPR_SKY=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+const SP_RPR_MNS=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+const SP_RPR_REN=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
 // Meadowood
-const MW_CAT_INSURANCE=[6766,6817,6815,6815,6964,6887,6887,6887,6887,6887,0,0,7511.72,7187,7187,50252,0,0,0,0,0,0,0,0]; // Chubb (ACE Private Risk) · monthly through Mar 2026; Apr 2026 annual renewal $50,252
-const MW_CAT_LANDSCAPE=[6278,6278,0,6278,6278,0,6278,6278,6278,6278,6278,6278,6278.5,6278.5,6278.5,12557,6278.5,6749.39,6749.39,6749.39,6749.39,6749.39,6749.39,0]; // Richardson monthly fee · $6,749.39 from Jun 2026
-const MW_CAT_POOL=[265,265,265,0,5195,398,0,318,1746,318,398,2949,597.82,334.76,318.26,318.26,397.82,810.79,533.13,318.26,318.26,397.82,437.33,318.26];
-const MW_CAT_REPAIRS=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,135.31,0,0,0]; // all one-time → outliers
-const MW_CAT_HOA=[3000,0,0,0,0,0,0,0,0,0,0,3000,0,0,0,0,0,0,0,0,0,0,0,3000];
-const MW_CAT_REMODEL=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; // all Garaginization → outliers
-const MW_CAT_PEST=[0,251,251,251,251,251,251,251,251,251,251,251,251.14,236.14,263.7,263.7,263.7,263.7,263.7,263.7,263.7,263.7,263.7,263.7];
-const MW_CAT_NETWORK=[0,0,0,0,0,482,1996,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-const MW_CAT_ALARM=[0,0,0,0,0,0,0,0,0,0,123,0,614.09,123.41,0,0,123.41,248.98,0,123.41,50,0,0,0]; // 2026: Apex monitoring + alarm permit
-const MW_CAT_INTERNET=[90,90,90,90,90,90,90,90,90,90,90,90,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48];
+const MW_CAT_INSURANCE=[4617.6,4597.6,4597.6,4597.6,4963.6,4778.6,4778.6,4778.6,4778.6,7421.6,4199.84,6883.1,6766.1,6816.94,6815.27,6815.27,6964.29,6887.28,6887.28,6887.28,6887.28,6887.28,0,0,7511.72,7187,7187,50252,0,0,0,0,0,0,0,0]; // Chubb (ACE Private Risk) · monthly through Mar 2026; Apr 2026 annual renewal $50,252
+const MW_CAT_LANDSCAPE=[6278.5,6278.5,6278.5,0,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,0,6278.5,6278.5,6278.5,0,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6278.5,6749.39,6749.39,6749.39,6749.39,6749.39,6749.39,0]; // Richardson monthly fee · $6,749.39 from Jun 2026
+const MW_CAT_POOL=[0,1825.36,278.2,278.2,331.52,692.8,439.77,0,1148.89,331.52,265.21,331.52,265.21,265.21,265.21,0,265.21,397.82,0,318.26,1745.53,318.26,397.82,837.86,597.82,334.76,318.26,318.26,397.82,810.79,533.13,318.26,318.26,397.82,437.33,318.26];
+const MW_CAT_REPAIRS=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,127.74,0,0,0,0,0,0,0,0,0,0,135.31,0,0,0]; // all one-time → outliers
+const MW_CAT_HOA=[0,0,0,0,0,0,0,0,0,0,0,0,3000,0,0,0,0,0,0,0,0,0,0,3000,0,0,0,0,0,0,0,0,0,0,0,3000];
+const MW_CAT_REMODEL=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; // all Garaginization → outliers
+const MW_CAT_PEST=[0,0,0,0,0,0,0,0,0,0,0,0,0,251.14,251.14,251.14,251.14,251.14,251.14,251.14,251.14,251.14,251.14,251.14,251.14,236.14,263.7,263.7,263.7,263.7,263.7,263.7,263.7,263.7,263.7,263.7];
+const MW_CAT_NETWORK=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+const MW_CAT_ALARM=[0,0,518.94,437.5,87.5,300,0,0,50,0,0,0,0,0,518.94,0,0,0,586.75,0,50,0,123.41,0,614.09,123.41,0,0,123.41,248.98,0,123.41,50,0,0,0]; // 2026: Apex monitoring + alarm permit
+const MW_CAT_INTERNET=[90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48,90.48];
 // Strawberry Park
-const SP_CAT_INSURANCE=[1794,1794,1794,1794,1794,1794,1794,1794,1794,2110,2108,2108,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2413.59,2411.59,0];
-const SP_CAT_CLEANING=[0,750,2300,2325,0,2350,1150,800,700,0,0,0,2195,400,1860,1340,0,0,0,0,1385,0,0,0];
-const SP_CAT_REPAIRS=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; // all one-time → outliers
-const SP_CAT_MGMT=[500,1000,0,500,500,500,500,1600,1000,0,500,0,500,500,500,500,0,1000,500,500,0,500,500,500];
-const SP_CAT_POOL=[165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,0,165,165,165,165,165];
-const SP_CAT_HOA=[1300,0,0,0,0,0,0,0,0,0,0,0,1300,0,0,0,0,0,0,0,0,0,0,0];
-const SP_CAT_PEST=[110,110,110,113,113,113,113,113,113,113,113,113,113,113,113,113,113,113,0,113,113,113,118.76,118.76];
-const SP_CAT_INTERNET=[92,95,95,95,95,95,95,95,95,95,95,95,94.87,94.87,94.87,94.87,94.87,94.87,94.87,94.87,94.87,94.87,94.87,94.87];
-const SP_CAT_ALARM=[712,0,0,0,0,0,0,0,0,0,0,0,721.95,0,0,0,0,0,0,0,0,0,0,0];
-const SP_CAT_CABLE=[53,53,53,55,55,55,55,55,55,55,57,57,57.08,57.32,57.44,57.44,59.61,59.61,59.61,61.09,61.09,61.09,61.33,61.33];
-const SP_CAT_LANDSVC=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1080,1080,0,0,0,0,0]; // Mountain Valley Ventures — weed & tree care
-const SP_CAT_MISC=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; // Renova errands/car moves, fire sprinkler inspection
+const SP_CAT_INSURANCE=[1893.34,1893.34,1893.34,1893.34,1893.34,1893.34,1893.34,1893.34,1893.26,0,0,1488.9,1793.91,1793.91,1793.91,1793.91,1793.91,1793.91,1793.91,1793.91,1793.98,2110.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2108.17,2413.59,2411.59,0];
+const SP_CAT_CLEANING=[300,1235,-200,600,1385,0,0,1000,1300,0,450,0,0,750,0,1075,0,0,1150,800,700,0,0,0,2195,400,1860,1340,0,0,0,0,1385,0,0,0];
+const SP_CAT_REPAIRS=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; // all one-time → outliers
+const SP_CAT_MGMT=[1000,500,0,500,500,500,500,500,1000,0,1000,0,500,1000,0,500,500,500,500,1000,1000,0,500,0,500,500,500,500,0,1000,500,500,0,500,500,500];
+const SP_CAT_POOL=[0,0,0,0,0,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,165,0,165,165,165,165,165];
+const SP_CAT_HOA=[1000,0,0,0,0,0,0,300,0,0,0,0,1300,0,0,0,0,0,0,0,0,0,0,0,1300,0,0,0,0,0,0,0,0,0,0,0];
+const SP_CAT_PEST=[106.99,106.99,106.99,112.99,109.99,109.99,0,109.99,109.99,109.99,109.99,109.99,109.99,109.99,109.99,113,113,113,113,113,113,113,113,113,113,113,113,113,113,113,0,113,113,113,118.76,118.76];
+const SP_CAT_INTERNET=[91.75,91.75,91.75,91.75,91.75,91.75,91.75,91.75,91.75,91.75,91.75,91.75,91.75,94.75,94.75,94.75,94.75,94.75,94.75,94.87,94.87,94.87,94.87,94.87,94.87,94.87,94.87,94.87,94.87,94.87,94.87,94.87,94.87,94.87,94.87,94.87];
+const SP_CAT_ALARM=[673.1,0,0,0,0,0,0,0,0,0,0,0,711.75,0,0,0,0,0,0,0,0,0,0,0,721.95,0,0,0,0,0,0,0,0,0,0,0];
+const SP_CAT_CABLE=[47.66,49.19,49.19,49.19,49.07,50.07,50.07,50.22,50.22,52.44,52.64,52.64,52.64,52.63,52.63,54.84,54.86,54.86,54.89,54.71,54.71,54.71,57.08,57.08,57.08,57.32,57.44,57.44,59.61,59.61,59.61,61.09,61.09,61.09,61.33,61.33];
+const SP_CAT_LANDSVC=[0,0,0,0,0,0,0,1055,875,0,0,0,0,0,0,0,150,980,150,780,95,0,0,0,0,0,0,0,0,1080,1080,0,0,0,0,0]; // Mountain Valley Ventures — weed & tree care
+const SP_CAT_MISC=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; // Renova errands/car moves, fire sprinkler inspection
 // Las Ventanas
-const LV_CAT_HOA=[8118,8118,8118,8118,8118,8118,8118,8118,8118,8118,8118,8118,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36]; // matches LV_HO
-const LV_CAT_INSURANCE=[0,0,0,0,0,0,0,0,11490,0,0,0,0,0,0,0,0,0,0,0,0,9818.76,0,0];
-const LV_CAT_CLEANING=[0,0,0,0,230,900,0,200,150,0,200,800,400,200,0,0,0,32.75,0,0,0,0,0,0];
-const LV_CAT_REPAIRS=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; // all one-time → outliers
-const LV_CAT_MGMT=[0,303,0,0,0,559,0,0,0,0,0,0,452.4,0,17.4,417.6,243.6,469.8,0,208.8,208.8,278.4,278.4,0]; // admin + maintenance supervision fees
-const LV_CAT_TAX=[0,0,0,0,0,0,0,0,0,0,0,0,5601.27,0,0,0,0,0,0,0,580,0,0,0]; // property tax + trust permit fee
-const LV_CAT_WATER=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,61.31,0,57.65,0,0,94.67,0,0,0];
-const LV_CAT_HOAFEE=[0,0,0,0,0,0,0,0,0,0,0,0,2089.46,0,0,0,7796.53,0,0,0,7796.53,0,997.6,0]; // maintenance reserve fund + hurricane fees (Routine per GL)
+const LV_CAT_HOA=[0,0,0,0,0,0,0,0,5765.63,10262.96,10262.96,10262.96,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8118.08,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36,8126.36]; // matches LV_HO
+const LV_CAT_INSURANCE=[0,0,0,0,0,0,0,0,11480.53,0,0,0,0,0,0,0,0,0,0,0,11489.81,0,0,0,0,0,0,0,0,0,0,0,0,9818.76,0,0];
+const LV_CAT_CLEANING=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,230,900,0,0,150,0,200,800,400,200,0,0,0,32.75,0,0,0,0,0,0];
+const LV_CAT_REPAIRS=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; // all one-time → outliers
+const LV_CAT_MGMT=[0,0,0,0,0,0,0,0,0,417.6,208.8,0,0,320.89,87.13,262.74,0,558.56,0,0,0,0,0,0,452.4,0,17.4,417.6,243.6,469.8,0,208.8,208.8,278.4,278.4,0]; // admin + maintenance supervision fees
+const LV_CAT_TAX=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,580,0,0,0,0,0,0,0,0,0,0,0,580,0,0,0]; // trust permit fee (property tax is in ISOLATED)
+const LV_CAT_WATER=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,58.92,0,0,0,0,0,0,0,0,0,0,0,0,61.31,0,57.65,0,0,94.67,0,0,0];
+const LV_CAT_HOAFEE=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4440.24,0,0,4440.24,0,0,0,0,2089.46,0,0,0,7796.53,0,0,0,7796.53,0,0,0]; // maintenance reserve fund + hurricane fees (Routine per GL)
 const LV_CAT_ELEC=LV_EL;
 
 // Routine monthly totals = exact sum of category arrays above (recurring only)
-const MW_ROUTINE=[18206.75,15752.92,9168.92,14710.56,20138.71,9598.08,17051.07,15586.8,16896.72,15362.5,8464.04,14670.29,16998.92,19952.69,21670.89,64947.03,8504.45,9678.34,9390.15,9426.85,9778.93,9186.61,8769.75,5299.94];
-const SP_ROUTINE=[7183,7161.32,7203.26,7285.24,3661.19,5761.05,4942.19,6856.38,5294.49,3385.48,3738.75,3816.18,9240.1,6146.64,7466.34,5811.09,3348.56,5327.62,4940.53,4400.75,4939.35,4155.38,4278.76,2937.73];
-const LV_ROUTINE=[9293.98,9554.7,8690.8,9052.8,9513.88,11031.74,9198.43,9466.81,20777.32,9443.22,9497.83,10725.39,18377.24,9393.42,8467.26,8868.76,18222.6,11031.6,9654.09,9679.1,18773.32,20435.37,10663.22,8805.09];
+const MW_ROUTINE=[12701.67,14587.46,13063.58,6665.59,12941.3,13364.5,13332.34,12738.99,14035.34,15673.59,6240.57,15041.07,18208.19,15754.3,9689.83,14711.77,15209.65,15395.73,15642.97,15588.5,16948,15491.61,8465.46,12610.97,16998.92,19952.69,21670.89,58668.53,8504.45,9678.34,9390.15,9426.85,9778.93,9186.61,8769.75,5299.94];
+const SP_ROUTINE=[7121.98,6826.42,4842.44,5222.02,4914.04,3444.32,4062.36,7632.69,6829.99,1963.21,2675.56,4090.38,7182.33,7160.16,4902.43,6034.49,3811.02,4390.15,5091.9,7035.87,5389.44,3385.1,3739.25,3815.95,9240.1,6146.64,7466.34,5811.09,3348.56,5327.62,4940.53,4400.75,4939.35,4155.38,4278.76,2937.73];
+const LV_ROUTINE=[0,0,0,0,0,0,0,0,18218.29,12130.14,11508.41,11202.88,9236.26,9527.55,8798.06,9282,13916.13,10993.64,9129.28,13629.59,21337.63,9431.72,9496.12,10725.91,12775.97,9393.42,8467.26,8868.76,18222.6,11031.6,9654.09,9679.1,18773.32,20435.37,9665.62,8805.09];
 
 // Outliers (one-time items · 2026 includes all one-time GL items regardless of amount)
 const OUTLIERS={
-  0:[{prop:'MW',vendor:'Richardson Landscape',desc:'Frost Protection + Cloth Installation',amt:3056},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Repairs & Maintenance',amt:1324},{prop:'SP',vendor:'Skyline Mechanical',desc:'Mechanical Repairs',amt:1263}],
-  1:[{prop:'MW',vendor:'Richardson Landscape',desc:'T-Post & Tree Wraps Installation',amt:10310},{prop:'MW',vendor:'Richardson Landscape',desc:'Transplant Medium-Sized Trees',amt:4527},{prop:'MW',vendor:'E2 Illumination Designs',desc:'Electrical Work',amt:3695}],
-  2:[{prop:'MW',vendor:'Richardson Landscape',desc:'192 Boxwood Wintergreen — plants + labor',amt:16419},{prop:'MW',vendor:'Premier Lighting',desc:'Attic Light, Dining Room, Switches',amt:12625},{prop:'SP',vendor:'Intermountain Landscaping',desc:'2025 Contract — Installment #1',amt:11850},{prop:'MW',vendor:'Richardson Landscape',desc:'Install New Zoysia Grass + Irrigation Repairs',amt:10212},{prop:'MW',vendor:'Reilly Homes',desc:'Windows, Painting, Re-Caulking, Labor',amt:7645},{prop:'MW',vendor:'Richardson Landscape',desc:'Fertilizer Combo Mix (200 gal tank)',amt:6820},{prop:'MW',vendor:'Richardson Landscape',desc:'Remove Mistletoe + Light Prune All Trees',amt:5304},{prop:'MW',vendor:'Richardson Landscape',desc:'Labor — Removing Excess Soil, Planting',amt:5196},{prop:'SP',vendor:'M&S Plumbing',desc:'Plumbing Repairs',amt:850},{prop:'MW',vendor:'Domotics',desc:'Alarm / Security Service',amt:519},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Repairs & Maintenance',amt:366}],
-  3:[{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Upper Terrace Railing + Management Fees',amt:11717},{prop:'MW',vendor:'Apex Protection Services',desc:'Security System Installation',amt:8622},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Pool Repairs + Professional Cleaning',amt:4295},{prop:'SP',vendor:'Skyline Mechanical',desc:'Mechanical Repairs',amt:350}],
-  4:[{prop:'MW',vendor:'Harold Leidner Company',desc:'Autograph Foliages, Airspade Trees, Planting',amt:18013},{prop:'SP',vendor:'Intermountain Landscaping',desc:'2025 Contract — Installment #2',amt:11850},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Glass in Main Terrace + Supervision',amt:8193},{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'New Network Install — 80% Deposit',amt:7289},{prop:'MW',vendor:'Richardson Landscape',desc:'Labor — Soil Removal, Planting Boxwoods',amt:5196},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Upper Terrace Railing — Remaining Balance',amt:4785},{prop:'MW',vendor:'Richardson Landscape',desc:'Labor — Bamboo, Fallen Tree, Stone',amt:3173},{prop:'MW',vendor:'Richardson Landscape',desc:'Labor — Fill Hole & Cover with Sod (67 hrs)',amt:2974}],
-  5:[{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Full Network Installation',amt:11481},{prop:'SP',vendor:'Holy Cross Custom Builders',desc:'Repairs to Frozen Drain Pipes',amt:4859},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Floor Sealing',amt:4771},{prop:'SP',vendor:'Mojo Services',desc:'Screens',amt:4500},{prop:'MW',vendor:'Premier Lighting',desc:'Landscape Lighting Repairs',amt:3616},{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Network Services — Additional Work',amt:3177},{prop:'SP',vendor:'Skyline Mechanical',desc:'Mechanical Repairs',amt:1795},{prop:'SP',vendor:'Renova Property Solutions',desc:'Misc. Repairs',amt:176}],
-  6:[{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Network Services — Phase 2',amt:6215},{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Alarm / Security Service',amt:587},{prop:'SP',vendor:'Mojo Services',desc:'Screens',amt:450}],
-  7:[{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'AC Unit Repairs + Maintenance',amt:5381},{prop:'MW',vendor:'24 Hour LTD',desc:'Replacing Evaporator Coil — HVAC',amt:4139},{prop:'SP',vendor:'Cazares Plastering',desc:'Remove Caulk Around Windows',amt:2640},{prop:'MW',vendor:'24 Hour, LTD',desc:'Service Call',amt:597},{prop:'SP',vendor:'Renova Property Solutions',desc:'Misc. Repairs',amt:254}],
-  8:[{prop:'SP',vendor:'High Quality Masonry',desc:'Replace Stone Caps on Retaining Wall + Regrout',amt:3800},{prop:'SP',vendor:'Loff Roofing Services',desc:'Snow Stop Installation + Rehang Heat Tape',amt:2860},{prop:'MW',vendor:'Richardson Landscape',desc:'Repair Irrigation System',amt:2583},{prop:'MW',vendor:'24 Hour, LTD',desc:'Service Call',amt:400}],
-  9:[{prop:'MW',vendor:'MP Access Services',desc:'Gate Service',amt:128}],
-  10:[{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Wooden Beams Replacement',amt:7082}],
-  11:[{prop:'MW',vendor:'APS Building Services',desc:'Plumbing System Leak Repair',amt:5307},{prop:'SP',vendor:'Intermountain Landscaping',desc:'2025 Extras Invoice #801SP-2025-E1',amt:4366},{prop:'MW',vendor:'24 Hour, LTD',desc:'HVAC Service Call',amt:360}],
-  12:[{prop:'MW',vendor:'Richardson Landscape',desc:'Planted 7 Live Oaks + Labor + Sales Tax',amt:44022.2},{prop:'MW',vendor:'Richardson Landscape',desc:'Install New Pump',amt:10285.15},{prop:'MW',vendor:'Garaginization',desc:'Garage Cabinets + Floor Coating — Deposits',amt:9378.1},{prop:'MW',vendor:'Staffordshire Interiors',desc:'Barstools & Fabric',amt:6195.58},{prop:'SP',vendor:'Cazares Plastering',desc:'Bunk Bed Stain + Two Coats of Lacquer',amt:4220},{prop:'MW',vendor:'Richardson Landscape',desc:'Frost Cloth Service + Labor',amt:2989.75},{prop:'MW',vendor:'Richardson Landscape',desc:'Planted 28 Pansies + Labor',amt:1613.24},{prop:'SP',vendor:'AD Roofing',desc:'Roof Heating Cable',amt:1125},{prop:'MW',vendor:'APS Building Services',desc:'Service Call — Water Leak',amt:1021.62},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Repairs (Jan statement)',amt:371.2}],
-  13:[{prop:'MW',vendor:'Anna Ritter',desc:'Furniture — Invoice #2022026',amt:23640.51},{prop:'MW',vendor:'NTS Contractors',desc:'Concrete Work',amt:12773.5},{prop:'MW',vendor:'Garaginization',desc:'Garage Cabinets + Floor Coating — Balance',amt:9378.1},{prop:'MW',vendor:'Richardson Landscape',desc:'Oct–Dec 2025 Pump Cleaning, Power Washing, Mulch & Planting',amt:5323.84},{prop:'MW',vendor:'Richardson Landscape',desc:'Irrigation Repairs + Parts + Labor — $9,474 less 50% credit',amt:4737.13},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Outdoor Teka Furniture',amt:3398.8},{prop:'MW',vendor:'APS Building Services',desc:'Service Call — Water Leak',amt:2080.31},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Wine Cellar Door Adjustment',amt:198.18}],
-  14:[{prop:'MW',vendor:'Reilly Homes',desc:'Demo Attic, Drywall, Painting',amt:24720},{prop:'MW',vendor:'Richardson Landscape',desc:'Irrigation Repairs/Maintenance, Clean Up',amt:4084.57},{prop:'MW',vendor:'Empire Roofing',desc:'Gutter Repairs',amt:1769.89},{prop:'MW',vendor:'Richardson Landscape',desc:'Damaged Sod Repairs',amt:1320.65},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Repairs (Mar 13)',amt:696},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Outdoor Chair Covers',amt:671},{prop:'MW',vendor:'24 Hour, LTD',desc:'Service Call — Fitness Room',amt:600},{prop:'MW',vendor:'24 Hour, LTD',desc:'Service Call — HVAC',amt:576.57},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Repairs (Mar 17)',amt:213.16},{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Network Troubleshooting',amt:200},{prop:'SP',vendor:'Renova Property Solutions',desc:'Grocery Pickup',amt:120}],
-  15:[{prop:'SP',vendor:'Intermountain Landscaping',desc:'2026 Contract — Installment #1',amt:12900},{prop:'MW',vendor:'Richardson Landscape',desc:'Pump Cleaning, Valve Work, Planting (Penta Mix, Hydrangeas)',amt:6584.14},{prop:'MW',vendor:'Richardson Landscape',desc:'Vault Trapdoor Installation',amt:5093.23},{prop:'MW',vendor:'FST Repair',desc:'New Ice Maker',amt:5001.15},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Barstool Chair Covers',amt:1317.29}],
-  16:[{prop:'MW',vendor:'Patterned Concrete of Dallas',desc:'Driveway Work — Deposit + Balance',amt:26825},{prop:'MW',vendor:'Richardson Landscape',desc:'Boxwoods, Penta Mix, Azaleas, Mulch + Labor',amt:21636.59},{prop:'MW',vendor:'4Site Roofing',desc:'Remove Tar from Hip Shingles + Seal',amt:13800},{prop:'SP',vendor:'Ricardo Bustillos',desc:'Bunk Beds',amt:10850},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Wooden Beam Replacement',amt:4469.57},{prop:'SP',vendor:'AD Roofing',desc:'Snow Stops + Roof Heating Cable',amt:3750},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Penthouse Keypad',amt:1194.8},{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Install Router Access Points',amt:735.64},{prop:'MW',vendor:'FST Repair',desc:'Ice Maker Installation',amt:399}],
-  17:[{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Bedroom Work — Outlets, Dimmers, Wall Lamps',amt:8160.64},{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Gate Programming, Keypad, Access Points',amt:3448.1},{prop:'MW',vendor:'Richardson Landscape',desc:'Pump Cleaning + Irrigation Repairs',amt:2796.76},{prop:'MW',vendor:'Reilly Homes',desc:'French Doors',amt:2506.26},{prop:'SP',vendor:'Ricardo Bustillos',desc:'Bunk Beds — Balance',amt:555},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'New Table',amt:528.97},{prop:'SP',vendor:'Renova Property Solutions',desc:'Car to Glenwood & Back + Gas',amt:400},{prop:'MW',vendor:'E2 Illumination Designs',desc:'Relocate Downlighting Unit',amt:240},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Blanket',amt:85.47}],
-  18:[{prop:'MW',vendor:'NTS Contractors',desc:'Asphalt Repairs / Driveway Work',amt:9093},{prop:'SP',vendor:'Renova Property Solutions',desc:'Thorough House Cleaning & Arrival Prep',amt:1190.8},{prop:'MW',vendor:'Richardson Landscape',desc:'Repair/Modify Irrigation Components',amt:1039.52},{prop:'SP',vendor:'Cazares Plastering',desc:'Painting Metal on Stairs',amt:1010},{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Driveway Fix for Gate Opening',amt:281.25},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Overhead & Administrative Fee',amt:243.6},{prop:'SP',vendor:'M&S Plumbing',desc:'Plumbing Service',amt:220},{prop:'MW',vendor:'National Acrylic Tubworks',desc:'Master Tub Work',amt:180}],
-  19:[{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Kitchen Cabinet Work',amt:4524},{prop:'MW',vendor:'Richardson Landscape',desc:'Irrigation Repairs + Valve Work',amt:2524.49},{prop:'SP',vendor:'Renova Property Solutions',desc:'Full House & Patio Cleaning',amt:1455},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Pillow Cases',amt:650.65},{prop:'SP',vendor:'Renova Property Solutions',desc:'Moving Cars to Airport',amt:240}],
-  20:[{prop:'SP',vendor:'Intermountain Landscaping',desc:'2026 Contract — Installment #2',amt:12900},{prop:'MW',vendor:'Richardson Landscape',desc:'Irrigation Repairs — Mar 2024 (missed invoice)',amt:7978.95},{prop:'MW',vendor:'Staffordshire Interiors',desc:'Christmas Ribbons & Ornaments',amt:3525.74},{prop:'MW',vendor:'APS Building Services',desc:'Gas Pressure Test & Inspection',amt:2828.19},{prop:'MW',vendor:'Richardson Landscape',desc:'Irrigation Repairs',amt:2076.9},{prop:'SP',vendor:'Renova Property Solutions',desc:'Full House & Patio Cleaning',amt:1050},{prop:'SP',vendor:'Vail Valley Fire Sprinkler',desc:'Annual Fire Sprinkler Inspection & Certificates',amt:925},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Supplies',amt:348}],
-  21:[{prop:'MW',vendor:'E2 Illumination Designs',desc:'New LV Lamp + Light Repairs (Oct 30)',amt:3435},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Repairs',amt:2134.4},{prop:'SP',vendor:'Renova Property Solutions',desc:'Full House & Patio Cleaning',amt:970},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Supplies',amt:843.34},{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Gate Maintenance',amt:481.25},{prop:'MW',vendor:'E2 Illumination Designs',desc:'New LV Lamp + Light Repairs',amt:335},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Supplies',amt:197.2}],
-  22:[{prop:'MW',vendor:'Premier Lighting & Christmas',desc:'Christmas Tree & Lighting',amt:12485},{prop:'MW',vendor:'Reilly Homes',desc:'Millwork — Crown Molding, Window Seals, Painting',amt:5820},{prop:'MW',vendor:'Premier Leak Protection',desc:'Flood Detection Valves',amt:2380.39},{prop:'MW',vendor:'Richardson Landscape',desc:'Mulch + Seasonal Flowers / Planting',amt:2297.88},{prop:'MW',vendor:'APS Building Services',desc:'Service Call — Water Pressure, Leak Testing',amt:1003.48},{prop:'MW',vendor:'24 Hour, LTD',desc:'Service Call — Master Bedroom',amt:360},{prop:'SP',vendor:'Renova Property Solutions',desc:'Car to Glenwood Springs Dealership',amt:120},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Repairs',amt:69.6},{prop:'MW',vendor:'Richardson Landscape',desc:'Credit Back on Account (check #1026)',amt:-5196}],
-  23:[{prop:'SP',vendor:'Holy Cross Custom Builders',desc:'New Appliances — Refrigerator, Dishwasher, Freezer',amt:19480.82},{prop:'MW',vendor:'Richardson Landscape',desc:'Monthly Maintenance — Apr 2024 (missed invoice)',amt:6278.5},{prop:'MW',vendor:'Richardson Landscape',desc:'Monthly Maintenance — Nov 2024 (missed invoice)',amt:6278.5},{prop:'MW',vendor:'Richardson Landscape',desc:'May + June Irrigation Repairs',amt:4003.64},{prop:'MW',vendor:'Richardson Landscape',desc:'Seasonal Flowers — 2024 (missed invoice)',amt:3660.47},{prop:'MW',vendor:'Richardson Landscape',desc:'Irrigation Repairs — Jul 2023 (missed invoice)',amt:2420.04},{prop:'MW',vendor:'Richardson Landscape',desc:'Irrigation Repairs — May 2025 (missed invoice)',amt:1935.83},{prop:'MW',vendor:'Richardson Landscape',desc:'Monthly Fee — May 2026 Remaining Balance',amt:470.89},{prop:'SP',vendor:'Renova Property Solutions',desc:'Car Back from Glenwood Springs + Gasoline',amt:328.97},{prop:'MW',vendor:'FST Repair',desc:'Ice Maker Maintenance',amt:291.19},{prop:'SP',vendor:'Renova Property Solutions',desc:'New Refrigerator & Boxes',amt:200}]
+  0:[{prop:'SP',vendor:'Holy Cross Custom Builders',desc:'Patio Construction',amt:166535.69},{prop:'SP',vendor:'Taz Boys Delivery Service',desc:'Stone Slab Transportation',amt:4500},{prop:'MW',vendor:'Richardson Landscape',desc:'Frost Cloth & Labor',amt:3450.74},{prop:'MW',vendor:'First Class Pools & Spas',desc:'Weekly Pool Service, and Pool Light Replacement',amt:2335.11},{prop:'MW',vendor:'Elegant Entries',desc:'Clean, Buff and Seal in Sun Room',amt:1620},{prop:'MW',vendor:'United Rentals',desc:'Electric Lift for Christmas Decorations',amt:768.2},{prop:'SP',vendor:'Fischer Alarm Systems',desc:'2023 Alarm Monitoring (missed invoice)',amt:401.5},{prop:'SP',vendor:'Fischer Alarm Systems',desc:'2023 Alarm Monitoring — Cell Service (missed invoice)',amt:253.05},{prop:'MW',vendor:'24 Hour, LTD',desc:'Master Bedroom Heating',amt:240}],
+  1:[{prop:'SP',vendor:'Holy Cross Custom Builders',desc:'Patio Construction',amt:193098.82},{prop:'MW',vendor:'Professional Building Solutions',desc:'Replaced GFCI Breaker',amt:435},{prop:'SP',vendor:'Renova Property Solutions',desc:'Lock Box',amt:104.62}],
+  2:[{prop:'SP',vendor:'Holy Cross Custom Builders',desc:'Patio Construction',amt:191485.48},{prop:'MW',vendor:'Reilly Homes',desc:'New Windows & Install, Painting, Cleaning',amt:21476.78},{prop:'MW',vendor:'Crown Audio Video',desc:'Service Call',amt:1472.66},{prop:'SP',vendor:'M&S Plumbing',desc:'Plumbing Service',amt:450}],
+  3:[{prop:'SP',vendor:'Holy Cross Custom Builders',desc:'Patio Construction',amt:78772.21},{prop:'MW',vendor:'Staffordshire Interiors',desc:'Furniture',amt:13263.92},{prop:'MW',vendor:'Richardson Landscape',desc:'Hydrangea, Boxwood, Azalea, Labor + Planting',amt:13230.32},{prop:'SP',vendor:'Douglas Aagard',desc:'36″ x 56″ Framed Canvas',amt:5150},{prop:'MW',vendor:'24 Hour, LTD',desc:'Upstairs Unit not Cooling',amt:356.5}],
+  4:[{prop:'MW',vendor:'Richardson Landscape',desc:'Mulch, Fertilizer, Gravel, Labor',amt:16260.88},{prop:'SP',vendor:'Douglas Aagard',desc:'36″ x 56″ Framed Canvas',amt:5150},{prop:'MW',vendor:'Reilly Homes',desc:'Roof Slate Repair / Paint Chain',amt:930},{prop:'MW',vendor:'Watkins Ornamental Iron',desc:'Main Gate',amt:668.23},{prop:'MW',vendor:'MP Access Services',desc:'Entrance Gate',amt:446.53},{prop:'MW',vendor:'MP Access Services',desc:'Q400 Board Left Entrance Gate',amt:446.53}],
+  5:[{prop:'SP',vendor:'Holy Cross Custom Builders',desc:'Patio Construction',amt:91127.39},{prop:'SP',vendor:'Eagle County Government',desc:'Eco Build Fee, New Snowmelt Additional Coverage',amt:9600},{prop:'MW',vendor:'Reilly Homes',desc:'Install New Master Tub and Misc. Repairs',amt:5844.33},{prop:'MW',vendor:'Richardson Landscape',desc:'Tree Trunk Removal, Woodchip Dispose and Labor',amt:5538.07},{prop:'MW',vendor:'E2 Illumination Designs',desc:'Landscape Lighting & Electrical',amt:4000},{prop:'MW',vendor:'Southwest Erosion Control',desc:'Bag Wall Construction - 12’ by Tennis Court',amt:2000},{prop:'MW',vendor:'MP Access Services',desc:'Lift Master Gate Install',amt:1907.37}],
+  6:[{prop:'SP',vendor:'Holy Cross Custom Builders',desc:'Patio Construction',amt:57481.41},{prop:'SP',vendor:'Intermountain Landscaping',desc:'Summer Landscaping',amt:16500},{prop:'MW',vendor:'E2 Illumination Designs',desc:'Landscape Lighting & Electrical + Remaining Half',amt:5300},{prop:'MW',vendor:'Richardson Landscape',desc:'Sprinklers & Irrigation',amt:1803.23},{prop:'SP',vendor:'Renova Property Solutions',desc:'Deep Cleaning Whole House',amt:1575}],
+  7:[{prop:'MW',vendor:'Claggett/Rey Gallery',desc:'Meadowood Art Lighting',amt:17578},{prop:'MW',vendor:'Reilly Homes',desc:'Electrical, Painting, Lock, and Labor',amt:9417.43},{prop:'MW',vendor:'Richardson Landscape',desc:'Ground Cover, Sprinkler, Tree Limbs, Mulch',amt:8686.25},{prop:'MW',vendor:'Staffordshire Interiors',desc:'Barstools & Table',amt:2725.26},{prop:'MW',vendor:'First Class Pools & Spas',desc:'Deck Regrouting',amt:1817.25},{prop:'MW',vendor:'Norway Irrigation',desc:'Waterproofing wire connectors',amt:211.93}],
+  8:[{prop:'LV',vendor:'Las Ventanas 5501 Purchase',desc:'Closing Costs',amt:237682.5},{prop:'SP',vendor:'Cazares Plastering',desc:'60% Deposit on Job (Job Total: $91,700)',amt:55020},{prop:'SP',vendor:'Claggett/Rey Gallery',desc:'Painting — Alkali',amt:25004},{prop:'SP',vendor:'Claggett/Rey Gallery',desc:'Painting — The Last Ten Miles',amt:19152},{prop:'SP',vendor:'Intermountain Landscaping',desc:'Summer Landscaping Deposit',amt:17950},{prop:'SP',vendor:'Claggett/Rey Gallery',desc:'Painting — Out Where the Wild Ones',amt:16492},{prop:'SP',vendor:'Claggett/Rey Gallery',desc:'Painting — Steppin’ Out',amt:15428},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Umbrella for Cabo House',amt:11444.4},{prop:'SP',vendor:'Claggett/Rey Gallery',desc:'Painting — Gettin’ Shape',amt:6384},{prop:'SP',vendor:'Intermountain Landscaping',desc:'Summer Landscaping',amt:6300},{prop:'MW',vendor:'Richardson Landscape',desc:'Replanting and Preparation',amt:5114.81},{prop:'SP',vendor:'Claggett/Rey Gallery',desc:'Painting — Wisdom of the West',amt:5107.2},{prop:'MW',vendor:'24 Hour, LTD',desc:'Work Order on HVAC',amt:3031},{prop:'MW',vendor:'First Class Pools & Spas',desc:'Replace Pool Valves - Labor and Parts',amt:2198.64},{prop:'SP',vendor:'Claggett/Rey Gallery',desc:'Picture Lights',amt:1819.44},{prop:'MW',vendor:'Reilly Homes',desc:'Glass, Door Bolt, Labor + Materials',amt:1700.05},{prop:'LV',vendor:'Las Ventanas 5501 Purchase',desc:'Escrow Fee',amt:650},{prop:'SP',vendor:'Renova Property Solutions',desc:'Toilet Seats, Shelves, Labor',amt:421.93},{prop:'MW',vendor:'24 Hour, LTD',desc:'Work Order on HVAC',amt:404.58},{prop:'MW',vendor:'E2 Illumination Designs',desc:'Relocate Downlight and New SJ',amt:175},{prop:'LV',vendor:'Las Ventanas 5501 Purchase',desc:'Return of Escrow at Closing',amt:-41232.2}],
+  9:[{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Cabo Upholstery',amt:13400.64},{prop:'SP',vendor:'Fischer Technologies',desc:'Security Cameras and Surveillance',amt:6154.15},{prop:'SP',vendor:'Claggett/Rey Gallery',desc:'Stone',amt:3325.02}],
+  10:[{prop:'SP',vendor:'Cazares Plastering',desc:'Remaining balance (Job Total: $91,700)',amt:52355},{prop:'SP',vendor:'Intermountain Landscaping',desc:'Summer Landscaping Remaining Balance',amt:49761.4},{prop:'MW',vendor:'Premier Lighting & Christmas',desc:'Christmas Tree and Exterior Lighting',amt:28522.36},{prop:'MW',vendor:'Reilly Homes',desc:'Front Porch Stone',amt:12760},{prop:'SP',vendor:'Holy Cross Custom Builders',desc:'Patio Construction',amt:5718.2},{prop:'MW',vendor:'Richardson Landscape',desc:'Valve',amt:4626.39},{prop:'SP',vendor:'Intermountain Landscaping',desc:'Extras – 1/1/24 through 11/30/24',amt:2438.74},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Cabo Outdoor Shower Door',amt:887.4}],
+  11:[{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Terrace Reupholstery Project',amt:9049.01},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Charges (Corporate Card)',amt:4974.11},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'LED lighting repair/replacement',amt:2876.62},{prop:'SP',vendor:'Reliance Plumbing & Heating',desc:'Snow Melting',amt:2366.31},{prop:'SP',vendor:'Intermountain Landscaping',desc:'Summer Landscaping',amt:2275.9},{prop:'MW',vendor:'Richardson Landscape',desc:'Pump for Pressure drop',amt:1587.22},{prop:'MW',vendor:'MP Access Services',desc:'Entrance Gate',amt:1515.5},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Cava Repairs',amt:1058},{prop:'MW',vendor:'APS Building Services',desc:'Plumbing System Troubleshoot',amt:465.48},{prop:'SP',vendor:'Skyline Mechanical',desc:'Snowmelt Boiler',amt:150},{prop:'MW',vendor:'Premier Lighting & Christmas',desc:'Breaker Install',amt:146.14}],
+  12:[{prop:'MW',vendor:'Richardson Landscape',desc:'Frost Protection + Cloth Installation',amt:3055.9},{prop:'SP',vendor:'Claggett/Rey Gallery',desc:'Painting Lights',amt:2128.04},{prop:'MW',vendor:'Premier Lighting & Christmas',desc:'Christmas Lighting',amt:1446.22},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Pool LED Lighting',amt:1323.61},{prop:'SP',vendor:'Skyline Mechanical',desc:'Snowmelt Boilers',amt:1263.03},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Glass Shelves in Kitchen',amt:865.36},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Control Keypad for Audio System',amt:517.8},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Living Room Chair',amt:488.12},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Glass Hand Table',amt:435.87}],
+  13:[{prop:'MW',vendor:'Richardson Landscape',desc:'T-Post & Tree Wraps Installation',amt:10310.27},{prop:'MW',vendor:'Richardson Landscape',desc:'Transplant Medium-Sized Trees',amt:4527.01},{prop:'MW',vendor:'E2 Illumination Designs',desc:'Electrical Work',amt:3695},{prop:'MW',vendor:'Richardson Landscape',desc:'Materials, Labor and Install of Decomposed Granite',amt:2315.47},{prop:'MW',vendor:'Richardson Landscape',desc:'Sod pins',amt:2038.35},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Repairs',amt:1058}],
+  14:[{prop:'MW',vendor:'Richardson Landscape',desc:'192 Boxwood Wintergreen — plants + labor',amt:16419.36},{prop:'MW',vendor:'Premier Lighting',desc:'Attic Light, Dining Room, Switches',amt:12625.36},{prop:'SP',vendor:'Intermountain Landscaping',desc:'2025 Contract — Installment #1',amt:11850},{prop:'MW',vendor:'Richardson Landscape',desc:'Install New Zoysia Grass + Irrigation Repairs',amt:10211.66},{prop:'MW',vendor:'Reilly Homes',desc:'Windows, Painting, Re-Caulking, Labor',amt:7644.83},{prop:'MW',vendor:'Richardson Landscape',desc:'Fertilizer Combo Mix (200 gal tank)',amt:6819.75},{prop:'MW',vendor:'Richardson Landscape',desc:'Remove Mistletoe + Light Prune All Trees',amt:5304.25},{prop:'MW',vendor:'Richardson Landscape',desc:'Labor — Removing Excess Soil, Planting',amt:5196},{prop:'SP',vendor:'Oswaldo Romo',desc:'Entry Way Cleaning',amt:2300},{prop:'MW',vendor:'Richardson Landscape',desc:'Labor - Cutting Bamboo',amt:1732},{prop:'MW',vendor:'Richardson Landscape',desc:'Removal of Fallen Trees',amt:1509},{prop:'MW',vendor:'Richardson Landscape',desc:'Labor to Spray Fertilizer',amt:958.01},{prop:'SP',vendor:'M&S Plumbing',desc:'Plumbing Service',amt:850},{prop:'MW',vendor:'Richardson Landscape',desc:'Removal of American Elm & Grind Stump',amt:525.01},{prop:'MW',vendor:'Richardson Landscape',desc:'Dumping Fee',amt:303.11},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Pool Repairs',amt:278.4},{prop:'MW',vendor:'Richardson Landscape',desc:'Labor - Stepping Stones',amt:92.01},{prop:'MW',vendor:'Richardson Landscape',desc:'Powerwash Benches',amt:48.71}],
+  15:[{prop:'MW',vendor:'Staffordshire Interiors',desc:'Breakfast Room Fabric, Window Treatment and Sunset Lining',amt:23990.91},{prop:'MW',vendor:'Staffordshire Interiors',desc:'Reupholster Furniture & Fabric',amt:19962.65},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Upper Terrace Railing + Management Fees',amt:11716.79},{prop:'MW',vendor:'Apex Protection Services',desc:'Security System Installation',amt:8622.11},{prop:'MW',vendor:'Staffordshire Interiors',desc:'Fabric, Bar Area Drapery, and Trim',amt:5991.64},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Pool Repairs + Professional Cleaning',amt:4294.77},{prop:'SP',vendor:'Renova Property Solutions',desc:'Cleaning - Entire Home',amt:1250},{prop:'SP',vendor:'Pristine Landscapes',desc:'Fixed Lights on Outdoor Trees',amt:787.5},{prop:'SP',vendor:'Silver Scissors',desc:'Upholstery Repairs - Dining Room Chairs',amt:677.95},{prop:'SP',vendor:'Skyline Mechanical',desc:'Diagnostics',amt:350},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Vinyl Cover Zipper',amt:230}],
+  16:[{prop:'MW',vendor:'Harold Leidner Company',desc:'Autograph Foliages, Airspade Trees, Planting',amt:18013.11},{prop:'SP',vendor:'Intermountain Landscaping',desc:'2025 Contract — Installment #2',amt:11850},{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'New Network Install — 80% Deposit',amt:7288.81},{prop:'MW',vendor:'Richardson Landscape',desc:'Labor — Soil Removal, Planting Boxwoods',amt:5196},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Glass in Main Terrace + Supervision',amt:5095.34},{prop:'MW',vendor:'First Class Pools & Spas',desc:'Pool Lights replacement and globrites',amt:4929.71},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Upper Terrace Railing — Remaining Balance',amt:4785.32},{prop:'LV',vendor:'Vanguard Lease Co',desc:'GMC Yukon Transport to Cabo',amt:3229.48},{prop:'MW',vendor:'Richardson Landscape',desc:'Labor — Bamboo, Fallen Tree, Stone',amt:3173.35},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Glass in Main Terrace + Supervision',amt:3097.2},{prop:'MW',vendor:'Richardson Landscape',desc:'Labor — Fill Hole & Cover with Sod (67 hrs)',amt:2973.62},{prop:'MW',vendor:'Richardson Landscape',desc:'200 Gallon Tank - Fertilizer Combo Mix',amt:1948.5},{prop:'MW',vendor:'Richardson Landscape',desc:'FLT Flowers (Qty 16), St. Augustine (15 Sq Yds), FLT Asian Jasmine (Qty 15)',amt:1274.65},{prop:'MW',vendor:'Select Commercial Services',desc:'Cleaning for Texas Real Estate Roundup Event',amt:811.88},{prop:'MW',vendor:'Richardson Landscape',desc:'Labor to Spray Fertilizer',amt:508.78},{prop:'MW',vendor:'Richardson Landscape',desc:'Hardwood Mulch & Soil Compost Mix',amt:223.8}],
+  17:[{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Full Network Installation',amt:11481.47},{prop:'MW',vendor:'Staffordshire Interiors',desc:'Leather Trim (2 Chairs), Fabric, Pillows, & Shipping Charges',amt:5632.3},{prop:'SP',vendor:'Holy Cross Custom Builders',desc:'Repairs to Frozen Drain Pipes',amt:4859.26},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Floor Sealing',amt:4770.5},{prop:'MW',vendor:'Premier Lighting',desc:'Landscape Lighting Repairs',amt:3615.55},{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Network Services — Additional Work',amt:3176.73},{prop:'SP',vendor:'Renova Property Solutions',desc:'Cleaning - Entire Home',amt:2350},{prop:'SP',vendor:'Mojo Services',desc:'Screens — 50% Deposit on repairs/replacements',amt:2250},{prop:'SP',vendor:'Mojo Services',desc:'Screen Repairs/replacements',amt:2250},{prop:'SP',vendor:'Skyline Mechanical',desc:'Remaining Balance on Heating Boilers',amt:1795.46},{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Ceiling-mounted WiFi 7 AP',amt:481.89},{prop:'SP',vendor:'Renova Property Solutions',desc:'Painting, Touch-Ups',amt:176.22},{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Credit Back — Network Install',amt:-2262.54}],
+  18:[{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Network Services — Phase 2',amt:6214.52},{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Network Services',amt:1996.33},{prop:'MW',vendor:'Richardson Landscape',desc:'Irrigation Repairs',amt:1937.68},{prop:'SP',vendor:'Mojo Services',desc:'Screens',amt:450}],
+  19:[{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'AC Unit Repairs + Maintenance',amt:5380.78},{prop:'MW',vendor:'24 Hour LTD',desc:'Replacing Evaporator Coil — HVAC',amt:4138.6},{prop:'SP',vendor:'Cazares Plastering',desc:'Remove Caulk Around Windows',amt:2640},{prop:'MW',vendor:'Reilly Homes',desc:'Repair Bollards, Caps, and Chan Hooks',amt:1446.77},{prop:'SP',vendor:'Renova Property Solutions',desc:'Vehicle transport to and from airport',amt:600},{prop:'MW',vendor:'24 Hour, LTD',desc:'Drains',amt:596.6},{prop:'SP',vendor:'Renova Property Solutions',desc:'Edwards building center & fire pit switch',amt:254.19},{prop:'MW',vendor:'Reilly Homes',desc:'Baseboard Repairs',amt:150}],
+  20:[{prop:'SP',vendor:'High Quality Masonry',desc:'Replace Stone Caps on Retaining Wall + Regrout',amt:3800},{prop:'MW',vendor:'Staffordshire Interiors',desc:'Pillows & Decorative Items',amt:3406.26},{prop:'SP',vendor:'Loff Roofing Services',desc:'Snow Stop Installation + Rehang Heat Tape',amt:2860},{prop:'MW',vendor:'Richardson Landscape',desc:'Repair Irrigation System',amt:2583.01},{prop:'MW',vendor:'E2 Illumination Designs',desc:'Electrical Repairs',amt:2345},{prop:'MW',vendor:'Richardson Landscape',desc:'Creek Vault Cleanup',amt:1455.5},{prop:'MW',vendor:'Richardson Landscape',desc:'Valve assembly & parts',amt:447.7},{prop:'MW',vendor:'24 Hour, LTD',desc:'HVAC service call',amt:399.9}],
+  21:[{prop:'MW',vendor:'Staffordshire Interiors',desc:'Barstools & Fabric',amt:3288.78}],
+  22:[{prop:'MW',vendor:'Premier Lighting & Christmas',desc:'Meadowood Christmas Tree',amt:25963.76},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Samsung Smart TV 65″',amt:1395.16}],
+  23:[{prop:'MW',vendor:'Anna Ritter',desc:'Furniture Purchase',amt:26694.73},{prop:'MW',vendor:'APS Building Services',desc:'Plumbing System Leak Repair',amt:5307.35},{prop:'SP',vendor:'Intermountain Landscaping',desc:'2025 Extras Invoice #801SP-2025-E1',amt:4366.05},{prop:'MW',vendor:'First Class Pools & Spas',desc:'Drained Pool & Mineral Cleaning',amt:2110.88},{prop:'MW',vendor:'24 Hour, LTD',desc:'HVAC Service Call',amt:360}],
+  24:[{prop:'MW',vendor:'Richardson Landscape',desc:'Planted 7 Live Oaks + Labor + Sales Tax',amt:44022.2},{prop:'MW',vendor:'Richardson Landscape',desc:'Install New Pump',amt:10285.15},{prop:'MW',vendor:'Garaginization',desc:'Garage Cabinets + Floor Coating — Deposits',amt:9378.1},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Wooden Beams Replacement',amt:7081.99},{prop:'MW',vendor:'Staffordshire Interiors',desc:'Barstools & Fabric',amt:6195.58},{prop:'SP',vendor:'Cazares Plastering',desc:'Bunk Bed Stain + Two Coats of Lacquer',amt:4220},{prop:'MW',vendor:'Richardson Landscape',desc:'Frost Cloth Service + Labor',amt:2989.75},{prop:'MW',vendor:'Richardson Landscape',desc:'Planted 28 Pansies + Labor',amt:1613.24},{prop:'SP',vendor:'AD Roofing',desc:'Roof Heating Cable',amt:1125},{prop:'MW',vendor:'APS Building Services',desc:'Service Call — Water Leak',amt:1021.62},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Repairs (Jan statement)',amt:371.2}],
+  25:[{prop:'MW',vendor:'Anna Ritter',desc:'Furniture — Invoice #2022026',amt:23640.51},{prop:'MW',vendor:'NTS Contractors',desc:'Concrete Work',amt:12773.5},{prop:'MW',vendor:'Garaginization',desc:'Garage Cabinets + Floor Coating — Balance',amt:9378.1},{prop:'MW',vendor:'Richardson Landscape',desc:'Oct–Dec 2025 Pump Cleaning, Power Washing, Mulch & Planting',amt:5323.84},{prop:'MW',vendor:'Richardson Landscape',desc:'Irrigation Repairs + Parts + Labor — $9,474 less 50% credit',amt:4737.13},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Outdoor Teka Furniture',amt:3398.8},{prop:'MW',vendor:'APS Building Services',desc:'Service Call — Water Leak',amt:2080.31},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Wine Cellar Door Adjustment',amt:198.18}],
+  26:[{prop:'MW',vendor:'Reilly Homes',desc:'Demo Attic, Drywall, Painting',amt:24720},{prop:'MW',vendor:'Richardson Landscape',desc:'Irrigation Repairs/Maintenance, Clean Up',amt:4084.57},{prop:'MW',vendor:'Empire Roofing',desc:'Gutter Repairs',amt:1769.89},{prop:'MW',vendor:'Richardson Landscape',desc:'Damaged Sod Repairs',amt:1320.65},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Repairs (Mar 13)',amt:696},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Outdoor Chair Covers',amt:671},{prop:'MW',vendor:'24 Hour, LTD',desc:'Service Call — Fitness Room',amt:600},{prop:'MW',vendor:'24 Hour, LTD',desc:'Service Call — HVAC',amt:576.57},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Repairs (Mar 17)',amt:213.16},{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Network Troubleshooting',amt:200},{prop:'SP',vendor:'Renova Property Solutions',desc:'Grocery Pickup',amt:120}],
+  27:[{prop:'SP',vendor:'Intermountain Landscaping',desc:'2026 Contract — Installment #1',amt:12900},{prop:'MW',vendor:'Richardson Landscape',desc:'Pump Cleaning, Valve Work, Planting (Penta Mix, Hydrangeas)',amt:6584.14},{prop:'MW',vendor:'Richardson Landscape',desc:'Vault Trapdoor Installation',amt:5093.23},{prop:'MW',vendor:'FST Repair',desc:'New Ice Maker',amt:5001.15},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Barstool Chair Covers',amt:1317.29}],
+  28:[{prop:'MW',vendor:'Patterned Concrete of Dallas',desc:'Driveway Work — Deposit + Balance',amt:26825},{prop:'MW',vendor:'Richardson Landscape',desc:'Boxwoods, Penta Mix, Azaleas, Mulch + Labor',amt:21636.59},{prop:'MW',vendor:'4Site Roofing',desc:'Remove Tar from Hip Shingles + Seal',amt:13800},{prop:'SP',vendor:'Ricardo Bustillos',desc:'Bunk Beds',amt:10850},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Wooden Beam Replacement',amt:4469.57},{prop:'SP',vendor:'AD Roofing',desc:'Snow Stops + Roof Heating Cable',amt:3750},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Penthouse Keypad',amt:1194.8},{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Install Router Access Points',amt:735.64},{prop:'MW',vendor:'FST Repair',desc:'Ice Maker Installation',amt:399}],
+  29:[{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Bedroom Work — Outlets, Dimmers, Wall Lamps',amt:8160.64},{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Gate Programming, Keypad, Access Points',amt:3448.1},{prop:'MW',vendor:'Richardson Landscape',desc:'Pump Cleaning + Irrigation Repairs',amt:2796.76},{prop:'MW',vendor:'Reilly Homes',desc:'French Doors',amt:2506.26},{prop:'SP',vendor:'Ricardo Bustillos',desc:'Bunk Beds — Balance',amt:555},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'New Table',amt:528.97},{prop:'SP',vendor:'Renova Property Solutions',desc:'Car to Glenwood & Back + Gas',amt:400},{prop:'MW',vendor:'E2 Illumination Designs',desc:'Relocate Downlighting Unit',amt:240},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Blanket',amt:85.47}],
+  30:[{prop:'MW',vendor:'NTS Contractors',desc:'Asphalt Repairs / Driveway Work',amt:9093},{prop:'SP',vendor:'Renova Property Solutions',desc:'Thorough House Cleaning & Arrival Prep',amt:1190.8},{prop:'MW',vendor:'Richardson Landscape',desc:'Repair/Modify Irrigation Components',amt:1039.52},{prop:'SP',vendor:'Cazares Plastering',desc:'Painting Metal on Stairs',amt:1010},{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Driveway Fix for Gate Opening',amt:281.25},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Overhead & Administrative Fee',amt:243.6},{prop:'SP',vendor:'M&S Plumbing',desc:'Plumbing Service',amt:220},{prop:'MW',vendor:'National Acrylic Tubworks',desc:'Master Tub Work',amt:180}],
+  31:[{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Kitchen Cabinet Work',amt:4524},{prop:'MW',vendor:'Richardson Landscape',desc:'Irrigation Repairs + Valve Work',amt:2524.49},{prop:'SP',vendor:'Renova Property Solutions',desc:'Full House & Patio Cleaning',amt:1455},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Pillow Cases',amt:650.65},{prop:'SP',vendor:'Renova Property Solutions',desc:'Moving Cars to Airport',amt:240}],
+  32:[{prop:'SP',vendor:'Intermountain Landscaping',desc:'2026 Contract — Installment #2',amt:12900},{prop:'MW',vendor:'Richardson Landscape',desc:'Irrigation Repairs — Mar 2024 (missed invoice)',amt:7978.95},{prop:'MW',vendor:'Staffordshire Interiors',desc:'Christmas Ribbons & Ornaments',amt:3525.74},{prop:'MW',vendor:'APS Building Services',desc:'Gas Pressure Test & Inspection',amt:2828.19},{prop:'MW',vendor:'Richardson Landscape',desc:'Irrigation Repairs',amt:2076.9},{prop:'SP',vendor:'Renova Property Solutions',desc:'Full House & Patio Cleaning',amt:1050},{prop:'SP',vendor:'Vail Valley Fire Sprinkler',desc:'Annual Fire Sprinkler Inspection & Certificates',amt:925},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Supplies',amt:348}],
+  33:[{prop:'MW',vendor:'E2 Illumination Designs',desc:'New LV Lamp + Light Repairs (Oct 30)',amt:3435},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Repairs',amt:2134.4},{prop:'SP',vendor:'Renova Property Solutions',desc:'Full House & Patio Cleaning',amt:970},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Supplies',amt:843.34},{prop:'MW',vendor:'Integrated Electronic Solutions',desc:'Gate Maintenance',amt:481.25},{prop:'MW',vendor:'E2 Illumination Designs',desc:'New LV Lamp + Light Repairs',amt:335},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Supplies',amt:197.2}],
+  34:[{prop:'MW',vendor:'Premier Lighting & Christmas',desc:'Christmas Tree & Lighting',amt:12485},{prop:'MW',vendor:'Reilly Homes',desc:'Millwork — Crown Molding, Window Seals, Painting',amt:5820},{prop:'MW',vendor:'Premier Leak Protection',desc:'Flood Detection Valves',amt:2380.39},{prop:'MW',vendor:'Richardson Landscape',desc:'Mulch + Seasonal Flowers / Planting',amt:2297.88},{prop:'MW',vendor:'APS Building Services',desc:'Service Call — Water Pressure, Leak Testing',amt:1003.48},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Hurricane Preparations & Clean-Up Service',amt:997.6},{prop:'MW',vendor:'24 Hour, LTD',desc:'Service Call — Master Bedroom',amt:360},{prop:'SP',vendor:'Renova Property Solutions',desc:'Car to Glenwood Springs Dealership',amt:120},{prop:'LV',vendor:'Las Ventanas al Paraíso',desc:'Maintenance Repairs',amt:69.6},{prop:'MW',vendor:'Richardson Landscape',desc:'Credit Back on Account (check #1026)',amt:-5196}],
+  35:[{prop:'SP',vendor:'Holy Cross Custom Builders',desc:'New Appliances — Refrigerator, Dishwasher, Freezer',amt:19480.82},{prop:'MW',vendor:'Richardson Landscape',desc:'Monthly Maintenance — Apr 2024 (missed invoice)',amt:6278.5},{prop:'MW',vendor:'Richardson Landscape',desc:'Monthly Maintenance — Nov 2024 (missed invoice)',amt:6278.5},{prop:'MW',vendor:'Richardson Landscape',desc:'May + June Irrigation Repairs',amt:4003.64},{prop:'MW',vendor:'Richardson Landscape',desc:'Seasonal Flowers — 2024 (missed invoice)',amt:3660.47},{prop:'MW',vendor:'Richardson Landscape',desc:'Irrigation Repairs — Jul 2023 (missed invoice)',amt:2420.04},{prop:'MW',vendor:'Richardson Landscape',desc:'Irrigation Repairs — May 2025 (missed invoice)',amt:1935.83},{prop:'MW',vendor:'Richardson Landscape',desc:'Monthly Fee — May 2026 Remaining Balance',amt:470.89},{prop:'SP',vendor:'Renova Property Solutions',desc:'Car Back from Glenwood Springs + Gasoline',amt:328.97},{prop:'MW',vendor:'FST Repair',desc:'Ice Maker Maintenance',amt:291.19},{prop:'SP',vendor:'Renova Property Solutions',desc:'New Refrigerator & Boxes',amt:200}]
+};
+
+// Property taxes and club dues — isolated: excluded from routine, outliers, averages and charts
+const ISOLATED={
+  0:[{prop:'SP',kind:'club',vendor:'Country Club of the Rockies',desc:'2024 Annual Dues',amt:18000}],
+  2:[{prop:'SP',kind:'club',vendor:'Country Club of the Rockies',desc:'Dining Room Maintenance',amt:137.64}],
+  5:[{prop:'SP',kind:'club',vendor:'Country Club of the Rockies',desc:'Men’s Locker Room',amt:205}],
+  6:[{prop:'SP',kind:'club',vendor:'Country Club of the Rockies',desc:'Men’s Locker Room, Shop, Green Fees, Carts',amt:2125.96}],
+  7:[{prop:'SP',kind:'club',vendor:'Country Club of the Rockies',desc:'Men’s Locker Room, Shop, Green Fees, Carts',amt:1867.18}],
+  8:[{prop:'LV',kind:'tax',vendor:'Los Cabos (predial)',desc:'2024 Property Taxes (pro-rata at closing)',amt:1306.9},{prop:'SP',kind:'club',vendor:'Country Club of the Rockies',desc:'Men’s Locker Room, Shop, Green Fees, Carts',amt:259.91}],
+  11:[{prop:'MW',kind:'tax',vendor:'Dallas County (John R. Ames)',desc:'2024 Property Taxes',amt:179660.2},{prop:'SP',kind:'tax',vendor:'Eagle County Treasurer',desc:'2024 Property Taxes — Part 1 of 2',amt:22620.74},{prop:'SP',kind:'tax',vendor:'Eagle County Treasurer',desc:'2024 Property Taxes — Part 2 of 2',amt:22620.74}],
+  12:[{prop:'SP',kind:'club',vendor:'Country Club of the Rockies',desc:'2025 Annual Dues',amt:19300},{prop:'SP',kind:'club',vendor:'Country Club of the Rockies',desc:'Vista Pub',amt:91.64}],
+  13:[{prop:'LV',kind:'tax',vendor:'Los Cabos (predial)',desc:'2025 Property Taxes',amt:4691.43},{prop:'SP',kind:'club',vendor:'Country Club of the Rockies',desc:'Main Dining Room',amt:556.84}],
+  14:[{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'2025 Pro-Rata Annual Dues',amt:57945.21},{prop:'SP',kind:'club',vendor:'Country Club of the Rockies',desc:'Main Dining Room',amt:515.5}],
+  15:[{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'April El Dorado Statement',amt:1269.89}],
+  16:[{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'May El Dorado Statement',amt:724.74}],
+  17:[{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'June El Dorado Statement',amt:2618.07},{prop:'SP',kind:'club',vendor:'Country Club of the Rockies',desc:'June Statement',amt:714.24}],
+  18:[{prop:'SP',kind:'club',vendor:'Country Club of the Rockies',desc:'July Statement',amt:2281.11},{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'July El Dorado Statement',amt:1231.57},{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'Reimbursement — June El Dorado Statement',amt:-2618.07}],
+  19:[{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'August El Dorado Statement',amt:617.21},{prop:'SP',kind:'club',vendor:'Country Club of the Rockies',desc:'August Statement',amt:426.63},{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'Reimbursement — July El Dorado Statement',amt:-1231.57}],
+  22:[{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'October El Dorado Statement',amt:283.52}],
+  23:[{prop:'MW',kind:'tax',vendor:'Dallas County (John R. Ames)',desc:'2025 Property Taxes',amt:194206.79},{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'El Dorado Annual Dues',amt:83000},{prop:'SP',kind:'tax',vendor:'Eagle County Treasurer',desc:'2025 Property Taxes — Part 1 of 2',amt:24665.67},{prop:'SP',kind:'tax',vendor:'Eagle County Treasurer',desc:'2025 Property Taxes — Part 2 of 2',amt:24665.67},{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'November El Dorado Statement',amt:4462.9},{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'December Statement',amt:1453.88}],
+  24:[{prop:'SP',kind:'club',vendor:'Country Club of the Rockies',desc:'2026 Annual Dues',amt:20500},{prop:'LV',kind:'tax',vendor:'Los Cabos (predial)',desc:'2026 Property Taxes',amt:5601.27},{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'January Statement',amt:2901.71}],
+  25:[{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'February Statement',amt:833.12}],
+  28:[{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'May Statement',amt:10928.08}],
+  29:[{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'June Statement',amt:6266.65}],
+  30:[{prop:'SP',kind:'club',vendor:'Country Club of the Rockies',desc:'Monthly Statement',amt:3719.91}],
+  31:[{prop:'SP',kind:'club',vendor:'Country Club of the Rockies',desc:'Monthly Statement',amt:914.61}],
+  32:[{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'September Statement',amt:942.28},{prop:'SP',kind:'club',vendor:'Country Club of the Rockies',desc:'Monthly Statement',amt:265.66}],
+  33:[{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'October Statement',amt:116.64}],
+  34:[{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'November Statement',amt:4092.58}],
+  35:[{prop:'MW',kind:'tax',vendor:'Dallas County',desc:'2026 Property Taxes (billed; not yet posted to GL)',amt:213689.86},{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'2027 Annual Dues',amt:89000},{prop:'LV',kind:'club',vendor:'El Dorado Golf & Beach Club',desc:'Reimbursement',amt:-1497.56}]
 };
 
 const PROP_COLOR={MW:'#B08A2E',SP:'#276663',LV:'#BE4432'};
@@ -674,10 +723,11 @@ const PROP_ACCENT={MW:'gold',SP:'teal',LV:'coral'};
 
 // ═══ PRESETS ═══
 const PRESETS={
-  ytd26:{label:'2026 YTD · Jan – Dec 22',r:[12,23]},
-  fy2025:{label:'FY 2025 · Jan – Dec',r:[0,11]}
+  ytd26:{label:'2026 YTD · Jan – Dec 22',r:[24,35]},
+  fy2025:{label:'FY 2025 · Jan – Dec',r:[12,23]},
+  fy2024:{label:'FY 2024 · Jan – Dec',r:[0,11]}
 };
-let CR=[12,23];
+let CR=[24,35];
 let mwView='all';
 
 
@@ -685,7 +735,7 @@ let mwView='all';
 const CAT_DETAIL = {
   MW: {
     'Insurance':                [{v:'Chubb (ACE Private Risk)',arr:'MW_CAT_INSURANCE',note:'Monthly $6,766–$7,187 through Mar 2026 · Apr 2026 annual renewal $50,252 paid in full'}],
-    'Landscaping (Richardson)': [{v:'Richardson Landscape, Inc.',arr:'MW_CAT_LANDSCAPE',note:'$6,278.50/mo · $6,749.39/mo from Jun 2026 (two fees booked in Apr 2026) · Dec 2026 not yet billed'}],
+    'Landscaping (Richardson)': [{v:'Richardson Landscape, Inc.',arr:'MW_CAT_LANDSCAPE',note:'$6,278.50/mo · $6,749.39/mo from Jun 2026 · Dec 2026 not yet billed'}],
     'Electricity (Cirro / NRG)':[{v:'Cirro Energy → NRG (Jul 2026)',arr:'MW_EL',note:'NRG acct 25-618-112-4 · fixed $0.0674/kWh energy rate'}],
     'Pool service':             [{v:'First Class Pools & Spas',arr:'MW_CAT_POOL',note:'Monthly service + occasional repairs'}],
     'Gas (Atmos)':              [{v:'Atmos Energy (acct #4012292205)',arr:'MW_GA',note:'See utility ledger for monthly detail'}],
@@ -706,7 +756,9 @@ const CAT_DETAIL = {
       {v:'Apex Protection Services (monitoring)',arr:'MW_ALM_APX'},
       {v:'Domotics',arr:'MW_ALM_DOM'},
       {v:'Integrated Electronic Solutions',arr:'MW_ALM_IES'},
-      {v:'Dallas Police (permit)',arr:'MW_ALM_DPD'}
+      {v:'Dallas Police (permit)',arr:'MW_ALM_DPD'},
+      {v:'MyQ subscription',arr:'MW_ALM_MYQ'},
+      {v:'Crown Audio Video',arr:'MW_ALM_CRN'}
     ],
     'Network installation':     [{v:'Integrated Electronic Solutions',arr:'MW_CAT_NETWORK',note:'Monitoring & ongoing service'}],
     'Internet':                 [{v:'AT&T Internet',arr:'MW_CAT_INTERNET',note:'$90.48/mo'}],
@@ -741,14 +793,14 @@ const CAT_DETAIL = {
   },
   LV: {
     'HOA dues (Rosewood)':      [{v:'Las Ventanas al Paraíso (Rosewood)',arr:'LV_CAT_HOA',note:'$8,118–$8,126/mo · includes all resort amenities'}],
-    'HOA reserve & hurricane fees':[{v:'Las Ventanas al Paraíso (Rosewood)',arr:'LV_CAT_HOAFEE',note:'Maintenance reserve $7,797 May + Sep 2026 · hurricane recovery $2,089 (Jan) · hurricane prep $998 (Nov)'}],
+    'HOA reserve & hurricane fees':[{v:'Las Ventanas al Paraíso (Rosewood)',arr:'LV_CAT_HOAFEE',note:'Maintenance reserve $4,440 x2 in 2025, $7,797 x2 in 2026 · hurricane recovery $2,089 (Jan 2026)'}],
     'Insurance (HUB Intl.)':    [{v:'HUB International',arr:'LV_CAT_INSURANCE',note:'Annual policy · Sep 2025 $11,490 · Oct 2026 renewal $9,819 (9/18/26–9/18/27)'}],
     'Electricity (CFE est.)':   [{v:'CFE (Comisión Federal de Electricidad)',arr:'LV_EL',note:'Bimonthly DAC bills prorated by service day · Nov 5–Dec 22 2026 estimated at last winter’s daily rate (bill pending)'}],
     'Gas (Rosewood)':           [{v:'Rosewood Hotels (usage-based)',arr:'LV_GA',note:'Billed per occupancy period · zero = unoccupied'}],
     'Cleaning':                 [{v:'Various cleaning vendors',arr:'LV_CAT_CLEANING',note:'House cleaning between stays'}],
     'Repairs & maintenance':    [{v:'Las Ventanas al Paraíso',arr:'LV_CAT_REPAIRS',note:'Pool, audio system & misc repairs'}],
     'Management fees':          [{v:'Las Ventanas al Paraíso (Rosewood)',arr:'LV_CAT_MGMT',note:'Admin service fee + $208.80/mo maintenance supervision'}],
-    'Property tax & trust fee': [{v:'Los Cabos predial + Paraiso Partners trust permit',arr:'LV_CAT_TAX',note:'2026 property tax $5,601 (Jan) · trust fee $580 (Sep)'}],
+    'Trust permit fee':         [{v:'Paraiso Partners trust permit',arr:'LV_CAT_TAX',note:'$580/yr · billed in September'}],
     'Water (Rosewood)':         [{v:'Rosewood (usage-based)',arr:'LV_CAT_WATER',note:'Billed quarterly on owner statement'}],
     'Outliers / capex':         [{v:'See outlier transaction detail below',arr:null,note:'One-time items · scroll down'}],
   }
@@ -781,6 +833,35 @@ function outlierSum(prop) {
     (OUTLIERS[i]||[]).forEach(function(x){ if(!prop||x.prop===prop) t+=x.amt; });
   }
   return t;
+}
+function isoSum(prop, kind) {
+  var t = 0;
+  for (var i = CR[0]; i <= CR[1]; i++) {
+    (ISOLATED[i]||[]).forEach(function(x){ if((!prop||x.prop===prop)&&(!kind||x.kind===kind)) t+=x.amt; });
+  }
+  return t;
+}
+// Closing rows for a cost-breakout table: subtotal, then property tax and club dues on their own lines
+function breakoutFoot(prop, rout, outl) {
+  var tax=isoSum(prop,'tax'), club=isoSum(prop,'club'), base=rout+outl;
+  var row=function(l,a,b,c,cls){ return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+l+'</td><td class="num">'+a+'</td><td class="num">'+b+'</td><td class="num">'+c+'</td></tr>'; };
+  if(!tax&&!club) return row('Total',fmt(rout),fmt(outl),fmt(base),'row-total');
+  return row('Routine + outliers',fmt(rout),fmt(outl),fmt(base),'row-total')+
+    (tax?row('Property tax','—','—',fmt(tax)):'')+(club?row('Club dues','—','—',fmt(club)):'')+
+    row('Total','','',fmt(base+tax+club),'row-total');
+}
+// Annual comparison plus transactions for one isolated category
+function buildIsolated(prop, kind) {
+  var el=document.getElementById(prop.toLowerCase()+'-'+kind); if(!el) return;
+  var yr=[0,0,0];
+  Object.keys(ISOLATED).forEach(function(k){ ISOLATED[k].forEach(function(x){ if(x.prop===prop&&x.kind===kind) yr[Math.floor(k/12)]+=x.amt; }); });
+  var h='<table><thead><tr><th>Year</th><th class="num">Amount</th><th class="num">vs prior year</th></tr></thead><tbody>';
+  yr.forEach(function(v,i){
+    var c=i&&v>0&&yr[i-1]>0&&!(prop==='LV'&&i===1)?((v/yr[i-1]-1)*100):null;
+    h+='<tr><td>'+(2024+i)+(i===2?' YTD':'')+'</td><td class="num">'+(v?fmt(v):(i===2&&kind==='tax'?'Not yet available':'—'))+'</td><td class="num">'+(c===null?'—':(c>=0?'+':'−')+Math.abs(c).toFixed(1)+'%')+'</td></tr>';
+  });
+  el.innerHTML=h+'</tbody></table><div id="'+el.id+'-list" style="margin-top:1rem"></div>';
+  buildOutlierList(el.id+'-list',prop,ISOLATED,kind);
 }
 function outlierByMonth(prop) {
   return slL().map(function(_,ri){
@@ -927,6 +1008,7 @@ function svgLine(id, datasets, labels, opts) {
   var maxVal = 0;
   for (var d = 0; d < datasets.length; d++)
     for (var i = 0; i < n; i++) { var v = datasets[d].data[i]; if (v != null && v > maxVal) maxVal = v; }
+  if (!maxVal) { el.innerHTML='<div class="empty">No data for the selected period.</div>'; return; }
   var MX = niceMax(maxVal || 1);
   var STEPS = 5;
 
@@ -1278,20 +1360,21 @@ function setRange(){
 
 // ═══ ALERTS ═══
 function updateAlerts(){
-  const show=CR[0]<=23&&CR[1]>=11;
+  const show=CR[0]<=35&&CR[1]>=23;
   ['alert-leak','alert-mw'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display=show?'flex':'none';});
 }
 
 // ═══ OUTLIER LIST ═══
-function buildOutlierList(containerId,prop){
+function buildOutlierList(containerId,prop,src,kind){
+  src=src||OUTLIERS;
   const el=document.getElementById(containerId);
   if(!el)return;
   const months=[];
   for(let i=CR[1];i>=CR[0];i--){
-    const items=(OUTLIERS[i]||[]).filter(x=>!prop||x.prop===prop).slice().sort((a,b)=>b.amt-a.amt);
+    const items=(src[i]||[]).filter(x=>(!prop||x.prop===prop)&&(!kind||x.kind===kind)).slice().sort((a,b)=>b.amt-a.amt);
     if(items.length)months.push({label:LABELS[i],items,total:items.reduce((t,x)=>t+x.amt,0)});
   }
-  if(!months.length){el.innerHTML='<div class="empty">No outlier expenses in selected period.</div>';return;}
+  if(!months.length){el.innerHTML='<div class="empty">'+(kind?'Nothing billed':'No outlier expenses')+' in selected period.</div>';return;}
   el.innerHTML=months.map(m=>`
     <div class="outlier-month">
       <div class="outlier-month-head">
@@ -1313,8 +1396,8 @@ function buildOutlierList(containerId,prop){
 
 // ═══ SUMMARY ═══
 
-// T13M window: Dec 2025 (idx 11) through Dec 2026 (idx 23, partial) — fixed, filter-independent
-const T_S=11, T_E=23, T_N=13;
+// T13M window: Dec 2025 (idx 23) through Dec 2026 (idx 35, partial) — fixed, filter-independent
+const T_S=23, T_E=35, T_N=13;
 
 function buildSummaryCharts(){
   const tL=LABELS.slice(T_S,T_E+1);
@@ -1344,17 +1427,18 @@ function buildSummaryCharts(){
 }
 
 // Called on every filter change — only updates cards, KPIs, and outlier list; charts stay fixed
+function isoNote(p){const a=isoSum(p,'tax'),c=isoSum(p,'club');return(a?' + property tax '+fmtK(a):'')+(c?' + club dues '+fmtK(c):'');}
 function renderSummary(){
   const n=Math.max(1,CR[1]-CR[0]+1);
   const mwR=ssm(MW_ROUTINE),spR=ssm(SP_ROUTINE),lvR=ssm(LV_ROUTINE);
   const mwO=outlierSum('MW'),spO=outlierSum('SP'),lvO=outlierSum('LV');
 
-  set('pc-mw',fmtK(mwR+mwO));
-  set('pc-mw-sub','Routine '+fmtK(mwR)+' + outliers '+fmtK(mwO));
-  set('pc-sp',fmtK(spR+spO));
-  set('pc-sp-sub','Routine '+fmtK(spR)+' + outliers '+fmtK(spO));
-  set('pc-lv',fmtK(lvR+lvO));
-  set('pc-lv-sub','Routine '+fmtK(lvR)+' + outliers '+fmtK(lvO));
+  set('pc-mw',fmtK(mwR+mwO+isoSum('MW')));
+  set('pc-mw-sub','Routine '+fmtK(mwR)+' + outliers '+fmtK(mwO)+isoNote('MW'));
+  set('pc-sp',fmtK(spR+spO+isoSum('SP')));
+  set('pc-sp-sub','Routine '+fmtK(spR)+' + outliers '+fmtK(spO)+isoNote('SP'));
+  set('pc-lv',fmtK(lvR+lvO+isoSum('LV')));
+  set('pc-lv-sub','Routine '+fmtK(lvR)+' + outliers '+fmtK(lvO)+isoNote('LV'));
   // Averages always reflect the fixed T13M window (Dec 2025 – Dec 2026), not the filter
   const t13mwR=MW_ROUTINE.slice(T_S,T_E+1).reduce((t,v)=>t+(v||0),0);
   const t13spR=SP_ROUTINE.slice(T_S,T_E+1).reduce((t,v)=>t+(v||0),0);
@@ -1405,13 +1489,14 @@ function renderMW(){
       const tip=d?` class="has-tip" onmouseenter="tblTipShowCat(event,'${r.n.replace(/'/g,'\'')}',CAT_DETAIL.MW)" onmouseleave="tblTipHide()"`:' ';
       return`<tr${tip}><td>${r.n}${d?'<span style="color:var(--gold);margin-left:4px;font-size:10px;">▸</span>':''}</td><td class="num">${r.r>0?fmt(r.r):'—'}</td><td class="num">${r.o>0?fmt(r.o):'—'}</td><td class="num">${fmt(r.r+r.o)}</td></tr>`;
     }).join('')+
-    `<tr class="row-total"><td>Total</td><td class="num">${fmt(mwRoutTotal)}</td><td class="num">${fmt(mwOutTotal)}</td><td class="num">${fmt(mwGrand)}</td></tr>`;
+    breakoutFoot('MW',mwRoutTotal,mwOutTotal);
   const[s,e]=CR;let lh='',tE=0,tG=0,tW=0,tL=0;
   for(let i=s;i<=e;i++){const el=MW_EL[i]||0,ga=MW_GA[i]||0,wa=MW_WA[i]||0,la=MW_CAT_LANDSCAPE[i]||0;tE+=el;tG+=ga;tW+=wa;tL+=la;
     lh+=`<tr><td>${LABELS[i]}</td><td class="num">${fmt(el)}</td><td class="num">${fmt(ga)}</td><td class="num">${fmt(wa)}</td><td class="num">${fmt(la)}</td><td class="num">${fmt(el+ga+wa+la)}</td></tr>`;}
   lh+=`<tr class="row-total"><td>Total</td><td class="num">${fmt(tE)}</td><td class="num">${fmt(tG)}</td><td class="num">${fmt(tW)}</td><td class="num">${fmt(tL)}</td><td class="num">${fmt(tE+tG+tW+tL)}</td></tr>`;
   document.getElementById('mwLedger').innerHTML=lh;
   buildOutlierList('mwOutlierList','MW');
+  buildIsolated('MW','tax');
 }
 function buildMWChart(){
   // Utility chart always T13M (Dec 2025 – Dec 2026), filter-independent
@@ -1439,8 +1524,9 @@ function renderSP(){
   var spTsl=function(a){return a.slice(T_S,T_E+1).map(function(v){return v===null?null:v;});};
   mk('spChart',{type:'bar',data:{labels:spT13L,datasets:[{label:'Electricity',data:spTsl(SP_EL),backgroundColor:'#378ADD'},{label:'Gas',data:spTsl(SP_GA),backgroundColor:'#276663'},{label:'Water',data:spTsl(SP_WA),backgroundColor:'#4A8A30'}]},options:{...cOpts(true),maxVal:3000}});
   mk('spGasChart',{type:'line',data:{labels:M12,datasets:[
-    {label:'2025',data:[1475,1671,1614,1096,384,108,54,117,86,101,152,601],borderColor:'#276663',backgroundColor:'transparent',tension:0.35,pointRadius:3,pointBackgroundColor:'#276663',borderWidth:2},
-    {label:'2026',data:SP_GA.slice(12,LAST_IDX+1).concat(Array(12-(LAST_IDX-11)).fill(null)),borderColor:'#B08A2E',backgroundColor:'transparent',tension:0.35,pointRadius:3,pointBackgroundColor:'#B08A2E',borderWidth:2,borderDash:[5,3]}
+    {label:'2024',data:SP_GA.slice(0,12),borderColor:'#9A968C',backgroundColor:'transparent'},
+    {label:'2025',data:SP_GA.slice(12,24),borderColor:'#276663',backgroundColor:'transparent',tension:0.35,pointRadius:3,pointBackgroundColor:'#276663',borderWidth:2},
+    {label:'2026',data:SP_GA.slice(24,36),borderColor:'#B08A2E',backgroundColor:'transparent',tension:0.35,pointRadius:3,pointBackgroundColor:'#B08A2E',borderWidth:2,borderDash:[5,3]}
   ]},options:cOpts(false)});
   const spCats=[
     {n:'Insurance',        r:ssm(SP_CAT_INSURANCE), o:0},
@@ -1469,10 +1555,10 @@ function renderSP(){
       const tip=d?` class="has-tip" onmouseenter="tblTipShowCat(event,'${r.n.replace(/'/g,'\'')}',CAT_DETAIL.SP)" onmouseleave="tblTipHide()"`:' ';
       return`<tr${tip}><td>${r.n}${d?'<span style="color:var(--gold);margin-left:4px;font-size:10px;">▸</span>':''}</td><td class="num">${r.r>0?fmt(r.r):'—'}</td><td class="num">${r.o>0?fmt(r.o):'—'}</td><td class="num">${fmt(r.r+r.o)}</td></tr>`;
     }).join('')+
-    `<tr class="row-total"><td>Total</td><td class="num">${fmt(spRoutTotal)}</td><td class="num">${fmt(spOutTotal)}</td><td class="num">${fmt(spGrand)}</td></tr>`;
+    breakoutFoot('SP',spRoutTotal,spOutTotal);
   const[s,e]=CR;let lh='',tE=0,tG=0,tW=0,tM=0,tL=0;
   for(let i=s;i<=e;i++){const el=SP_EL[i]||0,ga=SP_GA[i]||0,wa=SP_WA[i]||0,mg=SP_CAT_MGMT[i]||0,la=SP_LAND[i]||0;tE+=el;tG+=ga;tW+=wa;tM+=mg;tL+=la;
-    let note='';if(la===11850)note=' <span style="font-size:10px;color:#9A968C">(contract pmt)</span>';else if(la===4366)note=' <span style="font-size:10px;color:#9A968C">(extras)</span>';else if(la===12900)note=' <span style="font-size:10px;color:#9A968C">(2026 #'+(i<=15?1:2)+')</span>';
+    let note='';if(la===11850)note=' <span style="font-size:10px;color:#9A968C">(contract pmt)</span>';else if(la===4366)note=' <span style="font-size:10px;color:#9A968C">(extras)</span>';else if(la===12900)note=' <span style="font-size:10px;color:#9A968C">(2026 #'+(i<=27?1:2)+')</span>';
     lh+=`<tr><td>${LABELS[i]}</td><td class="num">${fmt(el)}</td><td class="num">${fmt(ga)}</td><td class="num">${fmt(wa)}</td><td class="num">${fmt(mg)}</td><td class="num">${la>0?fmt(la)+note:'—'}</td><td class="num">${fmt(el+ga+wa+mg+la)}</td></tr>`;}
   lh+=`<tr class="row-total"><td>Total</td><td class="num">${fmt(tE)}</td><td class="num">${fmt(tG)}</td><td class="num">${fmt(tW)}</td><td class="num">${fmt(tM)}</td><td class="num">${fmt(tL)}</td><td class="num">${fmt(tE+tG+tW+tM+tL)}</td></tr>`;
   document.getElementById('spLedger').innerHTML=lh;
@@ -1481,6 +1567,8 @@ function renderSP(){
     {label:'2026 — $25,800',data:[4475,8025,12200,1100],backgroundColor:'#276663'}
   ]},options:cOpts(false)});
   buildOutlierList('spOutlierList','SP');
+  buildIsolated('SP','tax');
+  buildIsolated('SP','club');
 }
 
 // ═══ LAS VENTANAS ═══
@@ -1627,7 +1715,7 @@ function renderLV(){
     {n:'Cleaning',              r:ssm(LV_CAT_CLEANING),  o:0},
     {n:'Repairs & maintenance', r:ssm(LV_CAT_REPAIRS),   o:0},
     {n:'Management fees',       r:ssm(LV_CAT_MGMT),      o:0},
-    {n:'Property tax & trust fee',r:ssm(LV_CAT_TAX),    o:0},
+    {n:'Trust permit fee',r:ssm(LV_CAT_TAX),    o:0},
     {n:'Water (Rosewood)',      r:ssm(LV_CAT_WATER),     o:0},
     {n:'Outliers / capex',      r:0,                     o:totO},
   ].filter(row=>row.r+row.o>0).sort((a,b)=>(b.r+b.o)-(a.r+a.o));
@@ -1640,9 +1728,11 @@ function renderLV(){
       const tip=d?` class="has-tip" onmouseenter="tblTipShowCat(event,'${r.n.replace(/'/g,'\'')}',CAT_DETAIL.LV)" onmouseleave="tblTipHide()"`:' ';
       return`<tr${tip}><td>${r.n}${d?'<span style="color:var(--gold);margin-left:4px;font-size:10px;">▸</span>':''}</td><td class="num">${r.r>0?fmt(r.r):'—'}</td><td class="num">${r.o>0?fmt(r.o):'—'}</td><td class="num">${fmt(r.r+r.o)}</td></tr>`;
     }).join('')+
-    `<tr class="row-total"><td>Total</td><td class="num">${fmt(lvRoutTotal)}</td><td class="num">${fmt(lvOutTotal)}</td><td class="num">${fmt(lvGrand)}</td></tr>`;
+    breakoutFoot('LV',lvRoutTotal,lvOutTotal);
 
   buildOutlierList('lvOutlierList','LV');
+  buildIsolated('LV','tax');
+  buildIsolated('LV','club');
 }
 
 // ═══ RENDER ALL ═══
